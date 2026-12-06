@@ -3,229 +3,785 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STEMsters — Multi-Chapter Volunteer &amp; Management Base</title>
+  <title>STEMsters — Volunteer Operations</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              DEFAULT: '#2563EB',
-              hover: '#1D4ED8',
-              subtle: '#EFF6FF',
-              border: '#BFDBFE',
-            }
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           }
         }
       }
     };
   </script>
   <style>
-    .airtable-grid {
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .db-grid {
       border-collapse: separate;
       border-spacing: 0;
     }
-    .airtable-grid th,
-    .airtable-grid td {
-      border-right: 1px solid #E5E7EB;
-      border-bottom: 1px solid #E5E7EB;
+    .db-grid th,
+    .db-grid td {
+      border-right: 1px solid #E2E5E9;
+      border-bottom: 1px solid #E2E5E9;
     }
-    .airtable-grid th:first-child,
-    .airtable-grid td:first-child {
-      border-left: 1px solid #E5E7EB;
+    .db-grid thead th {
+      background-color: #F7F8FA;
+      border-top: 1px solid #E2E5E9;
+      position: sticky;
+      top: 0;
+      z-index: 15;
     }
-    .airtable-grid thead th {
-      border-top: 1px solid #E5E7EB;
-      background-color: #F9FAFB;
-    }
-    .sticky-col-1 {
+    .sticky-col-check {
       position: sticky;
       left: 0;
-      z-index: 10;
+      z-index: 12;
     }
-    .sticky-col-2 {
+    .sticky-col-idx {
       position: sticky;
-      left: 44px;
-      z-index: 10;
+      left: 36px;
+      z-index: 12;
+    }
+    .sticky-col-name {
+      position: sticky;
+      left: 76px;
+      z-index: 12;
+    }
+    .db-grid thead th.sticky-col-check,
+    .db-grid thead th.sticky-col-idx,
+    .db-grid thead th.sticky-col-name {
+      z-index: 20;
     }
   </style>
 </head>
-<body class="bg-[#F9FAFB] text-[#111827] font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+<body class="bg-[#F7F8FA] text-[#111318] font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
 
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-3 right-3 z-50 flex flex-col gap-1.5 pointer-events-none"></div>
 
-  <header class="sticky top-0 z-30 bg-white border-b border-[#E5E7EB]">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 h-auto py-2.5 sm:h-14 sm:py-0">
+  <!-- Top Workspace Header (44px) -->
+  <header class="sticky top-0 z-30 bg-white border-b border-[#E2E5E9]">
+    <div class="w-full px-4 h-11 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#overview" onclick="switchTab('overview'); return false;" class="flex items-center gap-2 shrink-0">
+          <span class="w-5 h-5 rounded-[4px] bg-[#1E40AF] text-white flex items-center justify-center font-mono text-[11px] font-medium">S</span>
+          <span class="text-[13px] font-semibold tracking-[-0.01em] text-[#111318]">STEMsters</span>
+        </a>
 
-        <div class="flex items-center gap-3 sm:gap-4">
-          <a href="#dashboard" onclick="switchTab('dashboard'); return false;" class="flex items-center gap-2.5 group">
-            <div class="w-8 h-8 rounded-lg bg-[#2563EB] text-white flex items-center justify-center transition-colors group-hover:bg-[#1D4ED8]">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="font-semibold text-[15px] tracking-tight text-[#111827]">STEMsters</span>
-              <span class="hidden md:inline-block text-xs text-gray-400">/</span>
-              <span class="hidden md:inline-block text-xs font-medium text-gray-500">Outreach Base</span>
-            </div>
-          </a>
+        <span class="text-[#D0D5DD] text-xs select-none">/</span>
+        <span class="hidden sm:inline text-[13px] text-[#525866] truncate">Volunteer Operations</span>
 
-          <div class="flex items-center bg-[#F3F4F6] border border-[#E5E7EB] rounded-full p-0.5">
-            <label for="chapter-select" class="sr-only">Filter Chapter</label>
-            <div class="flex items-center pl-2.5 pr-1.5 py-0.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#2563EB] mr-1.5 shrink-0"></i>
-              <select id="chapter-select" onchange="setChapterScope(this.value)" class="bg-transparent text-xs font-medium text-[#111827] focus:outline-none cursor-pointer pr-1">
-                <option value="ALL">All Chapters</option>
-                <option value="LA">LA · Los Angeles</option>
-                <option value="NYC">NYC · New York</option>
-                <option value="CHI">CHI · Chicago</option>
-                <option value="SEA">SEA · Seattle</option>
-              </select>
-            </div>
-          </div>
+        <div class="flex items-center border border-[#E2E5E9] rounded-[4px] bg-[#F7F8FA] hover:bg-[#F0F2F5] transition">
+          <label for="chapter-select" class="sr-only">Chapter Scope</label>
+          <select id="chapter-select" onchange="setChapterScope(this.value)" class="bg-transparent text-[12px] font-medium text-[#111318] px-2 py-1 focus:outline-none cursor-pointer">
+            <option value="ALL">Scope: All Chapters (4)</option>
+            <option value="LA">Chapter: LA · Los Angeles</option>
+            <option value="NYC">Chapter: NYC · New York</option>
+            <option value="CHI">Chapter: CHI · Chicago</option>
+            <option value="SEA">Chapter: SEA · Seattle</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="active-user-pill" class="hidden md:flex items-center gap-2 text-[12px] text-[#525866]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>
+          <span id="active-user-text" class="truncate max-w-[260px]">Elena Rostova · Regional Manager</span>
         </div>
 
-        <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
-          <div id="active-user-pill" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F9FAFB] border border-[#E5E7EB] text-xs text-gray-600">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
-            <span id="active-user-text" class="font-medium text-[#111827]">Elena Rostova · Regional Manager (4 Chapters)</span>
-          </div>
-
-          <button onclick="openSignUpModal()" class="px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-            <span>Sign Up / Join</span>
-          </button>
-        </div>
+        <button onclick="openSignUpModal()" class="px-2.5 py-1 rounded-[4px] bg-[#1E40AF] hover:bg-[#1D4ED8] text-white text-[12px] font-medium transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Sign Up</span>
+        </button>
       </div>
     </div>
 
-    <div class="bg-[#F9FAFB] border-t border-[#E5E7EB]">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 flex items-center justify-between overflow-x-auto">
-        <nav class="flex items-center gap-1 pt-1.5" aria-label="Workspace Tables">
-          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="ws-tab px-3.5 py-2 text-xs font-medium rounded-t-lg border-t border-x transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-            <span>Dashboard</span>
-          </button>
-          <button data-tab="members" onclick="switchTab('members')" class="ws-tab px-3.5 py-2 text-xs font-medium rounded-t-lg border-t border-x transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-            <i data-lucide="table" class="w-3.5 h-3.5"></i>
-            <span>Volunteers &amp; Members</span>
-          </button>
-          <button data-tab="chapters" onclick="switchTab('chapters')" class="ws-tab px-3.5 py-2 text-xs font-medium rounded-t-lg border-t border-x transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-            <span>Chapters &amp; Events</span>
-          </button>
-        </nav>
+    <!-- Attached Database Table Tabs (34px) -->
+    <div class="w-full px-4 bg-[#F7F8FA] border-t border-[#E2E5E9] flex items-center justify-between overflow-x-auto">
+      <nav class="flex items-center gap-0.5 pt-1" aria-label="Database Tables">
+        <button data-tab="overview" onclick="switchTab('overview')" class="ws-tab px-3 py-1.5 text-[12px] font-medium rounded-t-[4px] border-t border-x transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+          <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+          <span>Overview</span>
+        </button>
+        <button data-tab="members" onclick="switchTab('members')" class="ws-tab px-3 py-1.5 text-[12px] font-medium rounded-t-[4px] border-t border-x transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+          <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+          <span>Volunteers &amp; Members</span>
+        </button>
+        <button data-tab="chapters" onclick="switchTab('chapters')" class="ws-tab px-3 py-1.5 text-[12px] font-medium rounded-t-[4px] border-t border-x transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+          <span>Chapters &amp; Shifts</span>
+        </button>
+      </nav>
 
-        <div class="hidden md:flex items-center gap-1.5 py-1">
-          <span class="text-[11px] text-gray-400 mr-1">Quick scope:</span>
-          <button onclick="setChapterScope('ALL')" data-chip="ALL" class="scope-chip px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer">All</button>
-          <button onclick="setChapterScope('LA')" data-chip="LA" class="scope-chip px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer">LA</button>
-          <button onclick="setChapterScope('NYC')" data-chip="NYC" class="scope-chip px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer">NYC</button>
-          <button onclick="setChapterScope('CHI')" data-chip="CHI" class="scope-chip px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer">CHI</button>
-          <button onclick="setChapterScope('SEA')" data-chip="SEA" class="scope-chip px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer">SEA</button>
-        </div>
+      <div class="hidden lg:flex items-center gap-1 text-[11px] font-mono text-[#667085]">
+        <span>QUICK FILTER:</span>
+        <button onclick="setChapterScope('ALL')" data-chip="ALL" class="scope-chip px-1.5 py-0.5 rounded-[3px] transition cursor-pointer">ALL</button>
+        <button onclick="setChapterScope('LA')" data-chip="LA" class="scope-chip px-1.5 py-0.5 rounded-[3px] transition cursor-pointer">LA</button>
+        <button onclick="setChapterScope('NYC')" data-chip="NYC" class="scope-chip px-1.5 py-0.5 rounded-[3px] transition cursor-pointer">NYC</button>
+        <button onclick="setChapterScope('CHI')" data-chip="CHI" class="scope-chip px-1.5 py-0.5 rounded-[3px] transition cursor-pointer">CHI</button>
+        <button onclick="setChapterScope('SEA')" data-chip="SEA" class="scope-chip px-1.5 py-0.5 rounded-[3px] transition cursor-pointer">SEA</button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6">
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full flex flex-col">
 
-    <!-- Dashboard -->
-    <section id="view-dashboard" class="tab-panel space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <h1 class="text-lg font-semibold tracking-tight text-[#111827]">Operations Overview</h1>
-            <span id="dash-scope-label" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
-              All Chapters
-            </span>
-          </div>
-          <p class="text-xs text-gray-500 mt-0.5">Summary of active STEM volunteers, verified outreach hours, and regional chapter targets.</p>
+    <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+    <section id="view-overview" class="tab-panel flex-1 flex flex-col">
+      <!-- View Toolbar -->
+      <div class="bg-white border-b border-[#E2E5E9] px-4 h-9 flex items-center justify-between text-[12px]">
+        <div class="flex items-center gap-3">
+          <span class="font-medium text-[#111318]">Summary Ledger</span>
+          <span id="dash-scope-label" class="font-mono text-[11px] px-1.5 py-0.5 rounded-[3px] bg-[#F2F4F7] text-[#344054] border border-[#E2E5E9]">ALL_CHAPTERS</span>
         </div>
-
         <div class="flex items-center gap-2">
-          <button onclick="switchTab('members')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#F3F4F6] text-[#111827] border border-[#E5E7EB] text-xs font-medium transition cursor-pointer">
-            View Directory
+          <button onclick="switchTab('members')" class="px-2 py-0.5 rounded-[4px] border border-[#E2E5E9] bg-white hover:bg-[#F7F8FA] text-[#344054] text-[11px] font-medium transition cursor-pointer">
+            Open Grid
           </button>
-          <button onclick="openSignUpModal()" class="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition cursor-pointer">
+          <button onclick="openSignUpModal()" class="px-2 py-0.5 rounded-[4px] border border-[#E2E5E9] bg-white hover:bg-[#F7F8FA] text-[#111318] text-[11px] font-medium transition cursor-pointer">
             + Add Member
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
-            <span>Active Volunteers</span>
-            <i data-lucide="users" class="w-4 h-4 text-gray-400"></i>
+      <div class="p-4 max-w-[1440px] w-full mx-auto space-y-4">
+        <!-- Segmented Metric Strip (No floating rounded cards, no fake % badges) -->
+        <div class="bg-white border border-[#E2E5E9] rounded-[6px] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E9]">
+          <div class="px-4 py-3">
+            <div class="text-[11px] font-medium text-[#667085] uppercase tracking-[0.04em]">Active Roster</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="stat-volunteers" class="text-[22px] font-semibold tracking-[-0.02em] text-[#111318] tabular-nums">8</span>
+              <span id="stat-volunteers-note" class="text-[11px] text-[#667085]">across 4 chapters</span>
+            </div>
           </div>
-          <div class="mt-3 flex items-baseline justify-between">
-            <span id="stat-volunteers" class="text-2xl font-semibold tracking-tight text-[#111827]">8</span>
-            <span class="text-[11px] font-medium text-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 rounded">+12%</span>
+
+          <div class="px-4 py-3">
+            <div class="text-[11px] font-medium text-[#667085] uppercase tracking-[0.04em]">Verified Hours</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="stat-hours" class="text-[22px] font-semibold tracking-[-0.02em] text-[#111318] tabular-nums">2,260</span>
+              <span id="stat-hours-note" class="text-[11px] text-[#667085] tabular-nums">of 2,750 quota</span>
+            </div>
           </div>
-          <p id="stat-volunteers-note" class="text-[11px] text-gray-400 mt-1.5">Across 4 active chapters</p>
+
+          <div class="px-4 py-3">
+            <div class="text-[11px] font-medium text-[#667085] uppercase tracking-[0.04em]">Multi-Chapter Leads</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="stat-managers" class="text-[22px] font-semibold tracking-[-0.02em] text-[#111318] tabular-nums">3</span>
+              <span class="text-[11px] text-[#667085]">2+ hub permissions</span>
+            </div>
+          </div>
+
+          <div class="px-4 py-3">
+            <div class="text-[11px] font-medium text-[#667085] uppercase tracking-[0.04em]">Scheduled Shifts</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="stat-events" class="text-[22px] font-semibold tracking-[-0.02em] text-[#111318] tabular-nums">4</span>
+              <span id="stat-events-note" class="text-[11px] text-[#667085]">next 14 days</span>
+            </div>
+          </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
-            <span>Verified Outreach Hours</span>
-            <i data-lucide="clock" class="w-4 h-4 text-gray-400"></i>
+        <!-- Two Structured Database Tables -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Chapter Quota Allocation Table -->
+          <div class="lg:col-span-6 bg-white border border-[#E2E5E9] rounded-[6px] overflow-hidden">
+            <div class="px-3.5 py-2.5 border-b border-[#E2E5E9] bg-[#F7F8FA] flex items-center justify-between">
+              <span class="text-[12px] font-semibold text-[#111318]">Chapter Allocation &amp; Quotas</span>
+              <span class="text-[11px] text-[#667085]">Click row to filter</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[12px]">
+                <thead>
+                  <tr class="border-b border-[#E2E5E9] text-[11px] font-medium text-[#667085] bg-white">
+                    <th class="py-2 px-3.5">Code</th>
+                    <th class="py-2 px-3">Chapter</th>
+                    <th class="py-2 px-3">Lead</th>
+                    <th class="py-2 px-3 text-right">Logged / Quota</th>
+                    <th class="py-2 px-3.5 w-28">Progress</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-progress-rows" class="divide-y divide-[#E2E5E9]"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="mt-3 flex items-baseline justify-between">
-            <span id="stat-hours" class="text-2xl font-semibold tracking-tight text-[#111827]">2,260</span>
-            <span class="text-[11px] font-medium text-gray-600 bg-[#F3F4F6] px-2 py-0.5 rounded">Q4 Cycle</span>
+
+          <!-- Chronological Shift Log Table -->
+          <div class="lg:col-span-6 bg-white border border-[#E2E5E9] rounded-[6px] overflow-hidden">
+            <div class="px-3.5 py-2.5 border-b border-[#E2E5E9] bg-[#F7F8FA] flex items-center justify-between">
+              <span class="text-[12px] font-semibold text-[#111318]">Recent Shift Ledger</span>
+              <span class="font-mono text-[11px] text-[#667085]">VERIFIED</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[12px]">
+                <thead>
+                  <tr class="border-b border-[#E2E5E9] text-[11px] font-medium text-[#667085] bg-white">
+                    <th class="py-2 px-3.5">Member</th>
+                    <th class="py-2 px-2.5">Hub</th>
+                    <th class="py-2 px-2.5">Session</th>
+                    <th class="py-2 px-3.5 text-right">Hours</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-activity-body" class="divide-y divide-[#E2E5E9]"></tbody>
+              </table>
+            </div>
           </div>
-          <p id="stat-hours-note" class="text-[11px] text-gray-400 mt-1.5">80% of combined target</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: VOLUNTEERS & MEMBERS GRID ==================== -->
+    <section id="view-members" class="tab-panel hidden flex-1 flex flex-col bg-white">
+      <!-- Airtable View Toolbar (36px) -->
+      <div class="border-b border-[#E2E5E9] px-4 h-9 flex flex-wrap items-center justify-between gap-2 bg-white">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#111318] pr-2 border-r border-[#E2E5E9]">
+            <i data-lucide="list" class="w-3.5 h-3.5 text-[#1E40AF]"></i>
+            <span>All Records</span>
+          </span>
+
+          <select id="filter-role" onchange="renderMembersGrid()" class="px-2 py-0.5 rounded-[4px] bg-white hover:bg-[#F7F8FA] border border-[#E2E5E9] text-[11px] font-medium text-[#344054] focus:outline-none cursor-pointer">
+            <option value="ALL">Role: All</option>
+            <option value="Regional Manager">Regional Manager</option>
+            <option value="Chapter Lead">Chapter Lead</option>
+            <option value="Volunteer">Volunteer</option>
+          </select>
+
+          <select id="filter-grid-chapter" onchange="setChapterScope(this.value)" class="px-2 py-0.5 rounded-[4px] bg-white hover:bg-[#F7F8FA] border border-[#E2E5E9] text-[11px] font-medium text-[#344054] focus:outline-none cursor-pointer">
+            <option value="ALL">Chapter: All</option>
+            <option value="LA">Chapter: LA</option>
+            <option value="NYC">Chapter: NYC</option>
+            <option value="CHI">Chapter: CHI</option>
+            <option value="SEA">Chapter: SEA</option>
+          </select>
+
+          <span id="grid-record-count" class="text-[11px] font-mono text-[#667085] pl-1 tabular-nums">8 records</span>
         </div>
 
-        <div class="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
-            <span>Multi-Chapter Managers</span>
-            <i data-lucide="shield-check" class="w-4 h-4 text-gray-400"></i>
-          </div>
-          <div class="mt-3 flex items-baseline justify-between">
-            <span id="stat-managers" class="text-2xl font-semibold tracking-tight text-[#111827]">3</span>
-            <span class="text-[11px] font-medium text-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 rounded">Cross-Hub</span>
-          </div>
-          <p class="text-[11px] text-gray-400 mt-1.5">Oversight across 2+ chapters</p>
-        </div>
-
-        <div class="bg-white rounded-xl border border-[#E5E7EB] p-5">
-          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
-            <span>Upcoming Shifts</span>
-            <i data-lucide="calendar" class="w-4 h-4 text-gray-400"></i>
-          </div>
-          <div class="mt-3 flex items-baseline justify-between">
-            <span id="stat-events" class="text-2xl font-semibold tracking-tight text-[#111827]">4</span>
-            <span class="text-[11px] font-medium text-gray-600 bg-[#F3F4F6] px-2 py-0.5 rounded">Open</span>
-          </div>
-          <p id="stat-events-note" class="text-[11px] text-gray-400 mt-1.5">Scheduled next 14 days</p>
+        <div class="relative w-48 sm:w-64">
+          <i data-lucide="search" class="w-3 h-3 text-[#667085] absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="search-members" oninput="renderMembersGrid()" placeholder="Filter rows..." class="w-full pl-7 pr-2.5 py-0.5 rounded-[4px] bg-[#F7F8FA] border border-[#E2E5E9] text-[12px] text-[#111318] placeholder:text-[#98A2B3] focus:bg-white focus:outline-none focus:border-[#1E40AF]" />
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-5 bg-white rounded-xl border border-[#E5E7EB] p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <h2 class="text-sm font-semibold text-[#111827]">Chapter Hour Targets</h2>
-                <p class="text-xs text-gray-500 mt-0.5">Click a row to filter the workspace</p>
+      <!-- Full-Bleed Airtable Spreadsheet Grid -->
+      <div class="flex-1 overflow-auto">
+        <table class="db-grid w-full text-left text-[12px]">
+          <thead>
+            <tr class="text-[11px] font-medium text-[#525866] select-none h-8">
+              <th class="w-9 px-2.5 text-center sticky-col-check">
+                <input type="checkbox" onclick="toggleSelectAll(this)" aria-label="Select all rows" class="rounded-[2px] border-[#D0D5DD] text-[#1E40AF] focus:ring-0 cursor-pointer" />
+              </th>
+              <th class="w-10 px-2 text-center font-mono text-[10px] text-[#98A2B3] sticky-col-idx">#</th>
+              <th class="min-w-[200px] px-3 sticky-col-name">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-[#98A2B3]">Aa</span> Full Name</span>
+                </div>
+              </th>
+              <th class="min-w-[165px] px-3">
+                <span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-[#98A2B3]">SEL</span> Role</span>
+              </th>
+              <th class="min-w-[230px] px-3">
+                <span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-[#98A2B3]">ARR</span> Chapter Access</span>
+              </th>
+              <th class="min-w-[220px] px-3">
+                <span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-[#98A2B3]">@</span> Email</span>
+              </th>
+              <th class="min-w-[110px] px-3 text-right">
+                <span class="inline-flex items-center justify-end gap-1.5"><span class="font-mono text-[10px] text-[#98A2B3]">#</span> Hours</span>
+              </th>
+              <th class="min-w-[115px] px-3">
+                <span class="flex items-center gap-1.5"><span class="font-mono text-[10px] text-[#98A2B3]">STS</span> Status</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="members-grid-body" class="bg-white"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="8" class="h-8 px-3 bg-[#FAFAFA] border-b border-[#E2E5E9]">
+                <button onclick="openSignUpModal()" class="text-[12px] text-[#667085] hover:text-[#1E40AF] inline-flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>New record</span>
+                </button>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CHAPTERS & SHIFTS ==================== -->
+    <section id="view-chapters" class="tab-panel hidden flex-1 flex flex-col">
+      <div class="bg-white border-b border-[#E2E5E9] px-4 h-9 flex items-center justify-between text-[12px]">
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-[#111318]">Regional Chapters &amp; Shift Schedule</span>
+          <span class="text-[11px] text-[#667085]">Grouped by Chapter ID</span>
+        </div>
+        <button onclick="openSignUpModal()" class="px-2 py-0.5 rounded-[4px] border border-[#E2E5E9] bg-white hover:bg-[#F7F8FA] text-[#111318] text-[11px] font-medium transition cursor-pointer">
+          + Request Chapter Access
+        </button>
+      </div>
+
+      <div class="p-4 max-w-[1440px] w-full mx-auto">
+        <div id="chapters-grouped-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Compact Status Bar Footer -->
+  <footer class="border-t border-[#E2E5E9] bg-white px-4 h-7 flex items-center justify-between text-[11px] text-[#667085]">
+    <div class="flex items-center gap-3 font-mono">
+      <span>BASE: stemsters_ops_v2</span>
+      <span id="footer-summary" class="tabular-nums">8 records · 4 hubs</span>
+    </div>
+    <button onclick="resetWorkspace()" class="hover:text-[#111318] transition cursor-pointer">Reset seed data</button>
+  </footer>
+
+  <!-- Sharp Record / Sign Up Modal -->
+  <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 p-4">
+    <div class="bg-white rounded-[6px] border border-[#D0D5DD] shadow-md w-full max-w-md overflow-hidden">
+      <div class="px-4 py-3 border-b border-[#E2E5E9] bg-[#F7F8FA] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-[11px] px-1.5 py-0.5 rounded-[3px] bg-white border border-[#E2E5E9] text-[#344054]">NEW_RECORD</span>
+          <h2 class="text-[13px] font-semibold text-[#111318]">Sign Up / Add Member</h2>
+        </div>
+        <button onclick="closeSignUpModal()" class="p-1 rounded-[4px] text-[#667085] hover:text-[#111318] hover:bg-[#E2E5E9]/50 transition cursor-pointer" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSignUp(event)" class="p-4 space-y-3.5 text-[12px]">
+        <div>
+          <label for="input-name" class="block text-[11px] font-medium text-[#344054] mb-1">Full Name</label>
+          <input type="text" id="input-name" required placeholder="Jordan Kim" class="w-full px-2.5 py-1.5 rounded-[4px] border border-[#D0D5DD] text-[#111318] placeholder:text-[#98A2B3] focus:outline-none focus:border-[#1E40AF]" />
+        </div>
+
+        <div>
+          <label for="input-email" class="block text-[11px] font-medium text-[#344054] mb-1">Email</label>
+          <input type="email" id="input-email" required placeholder="jordan.kim@stemsters.org" class="w-full px-2.5 py-1.5 rounded-[4px] border border-[#D0D5DD] font-mono text-[11px] text-[#111318] placeholder:text-[#98A2B3] focus:outline-none focus:border-[#1E40AF]" />
+        </div>
+
+        <div>
+          <label for="input-role" class="block text-[11px] font-medium text-[#344054] mb-1">Permission Role</label>
+          <select id="input-role" onchange="onRoleSelectChange(this.value)" class="w-full px-2.5 py-1.5 rounded-[4px] border border-[#D0D5DD] bg-white text-[#111318] focus:outline-none focus:border-[#1E40AF] cursor-pointer">
+            <option value="Volunteer">Volunteer</option>
+            <option value="Chapter Lead">Chapter Lead</option>
+            <option value="Regional Manager">Regional Manager</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-[11px] font-medium text-[#344054]">Chapter Access Scope</label>
+            <button type="button" onclick="checkAllChapters()" class="text-[11px] text-[#1E40AF] hover:underline cursor-pointer">Select all</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] border border-[#E2E5E9] hover:bg-[#F7F8FA] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="LA" checked class="rounded-[2px] border-[#D0D5DD] text-[#1E40AF] focus:ring-0" />
+              <span class="font-mono text-[11px] font-medium text-[#111318]">LA</span>
+              <span class="text-[11px] text-[#667085]">Los Angeles</span>
+            </label>
+            <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] border border-[#E2E5E9] hover:bg-[#F7F8FA] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="NYC" class="rounded-[2px] border-[#D0D5DD] text-[#1E40AF] focus:ring-0" />
+              <span class="font-mono text-[11px] font-medium text-[#111318]">NYC</span>
+              <span class="text-[11px] text-[#667085]">New York</span>
+            </label>
+            <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] border border-[#E2E5E9] hover:bg-[#F7F8FA] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="CHI" class="rounded-[2px] border-[#D0D5DD] text-[#1E40AF] focus:ring-0" />
+              <span class="font-mono text-[11px] font-medium text-[#111318]">CHI</span>
+              <span class="text-[11px] text-[#667085]">Chicago</span>
+            </label>
+            <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] border border-[#E2E5E9] hover:bg-[#F7F8FA] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="SEA" class="rounded-[2px] border-[#D0D5DD] text-[#1E40AF] focus:ring-0" />
+              <span class="font-mono text-[11px] font-medium text-[#111318]">SEA</span>
+              <span class="text-[11px] text-[#667085]">Seattle</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-[#E2E5E9] flex items-center justify-end gap-2">
+          <button type="button" onclick="closeSignUpModal()" class="px-3 py-1.5 rounded-[4px] border border-[#E2E5E9] text-[#344054] hover:bg-[#F7F8FA] font-medium transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-3 py-1.5 rounded-[4px] bg-[#1E40AF] hover:bg-[#1D4ED8] text-white font-medium transition cursor-pointer">
+            Insert Record
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_DATA = {
+      activeTab: 'overview',
+      chapterScope: 'ALL',
+      currentUser: {
+        name: 'Elena Rostova',
+        role: 'Regional Manager',
+        chapters: ['LA', 'NYC', 'CHI', 'SEA']
+      },
+      chapters: [
+        { id: 'LA', city: 'Los Angeles', hub: 'DTLA Science Commons', lead: 'Elena Rostova', hours: 640, goal: 800 },
+        { id: 'NYC', city: 'New York', hub: 'Brooklyn Tech Lab', lead: 'Marcus Chen', hours: 720, goal: 850 },
+        { id: 'CHI', city: 'Chicago', hub: 'West Loop STEM Center', lead: 'Sophia Patel', hours: 490, goal: 600 },
+        { id: 'SEA', city: 'Seattle', hub: 'South Lake Union Hub', lead: 'David Okafor', hours: 410, goal: 500 }
+      ],
+      members: [
+        { id: 1, name: 'Elena Rostova', role: 'Regional Manager', chapters: ['LA', 'NYC', 'CHI', 'SEA'], email: 'elena.rostova@stemsters.org', hours: 318, status: 'Active' },
+        { id: 2, name: 'Marcus Chen', role: 'Regional Manager', chapters: ['NYC', 'CHI'], email: 'marcus.chen@stemsters.org', hours: 254, status: 'Active' },
+        { id: 3, name: 'David Okafor', role: 'Chapter Lead', chapters: ['SEA', 'LA'], email: 'david.okafor@stemsters.org', hours: 186, status: 'Active' },
+        { id: 4, name: 'Sophia Patel', role: 'Chapter Lead', chapters: ['CHI'], email: 'sophia.patel@stemsters.org', hours: 172, status: 'Active' },
+        { id: 5, name: 'Maya Lin', role: 'Volunteer', chapters: ['LA'], email: 'maya.lin@stemsters.org', hours: 96, status: 'Active' },
+        { id: 6, name: 'Liam O’Connor', role: 'Volunteer', chapters: ['NYC'], email: 'liam.oconnor@stemsters.org', hours: 74, status: 'Active' },
+        { id: 7, name: 'Priya Nair', role: 'Volunteer', chapters: ['SEA'], email: 'priya.nair@stemsters.org', hours: 62, status: 'Active' },
+        { id: 8, name: 'Carlos Mendez', role: 'Volunteer', chapters: ['CHI'], email: 'carlos.mendez@stemsters.org', hours: 48, status: 'Active' }
+      ],
+      activities: [
+        { member: 'Maya Lin', chapter: 'LA', activity: 'Middle School Robotics & Arduino Lab', hours: '4.5' },
+        { member: 'Marcus Chen', chapter: 'NYC', activity: 'Python Workshop Mentor Orientation', hours: '6.0' },
+        { member: 'Sophia Patel', chapter: 'CHI', activity: 'West Loop High School Coding Clinic', hours: '5.0' },
+        { member: 'David Okafor', chapter: 'SEA', activity: 'Solar Circuit & Clean Tech Lab', hours: '3.5' },
+        { member: 'Elena Rostova', chapter: 'LA', activity: 'Quarterly Multi-Chapter Operations Review', hours: '4.0' }
+      ],
+      shifts: [
+        { id: 's1', chapter: 'LA', title: 'Youth Robotics & Sensors Lab', date: 'Sat, Dec 12 · 09:00', spots: '28/35', joined: true },
+        { id: 's2', chapter: 'NYC', title: 'Intro to Python & Data Lab', date: 'Mon, Dec 14 · 10:00', spots: '34/40', joined: false },
+        { id: 's3', chapter: 'CHI', title: 'High School Bio-Lab Clinic', date: 'Fri, Dec 18 · 16:00', spots: '15/20', joined: false },
+        { id: 's4', chapter: 'SEA', title: 'Clean Energy Circuit Workshop', date: 'Sun, Dec 20 · 09:30', spots: '22/30', joined: true }
+      ]
+    };
+
+    let appState = JSON.parse(JSON.stringify(INITIAL_DATA));
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.ws-tab').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tabId;
+        if (isActive) {
+          btn.classList.add('bg-white', 'text-[#111318]', 'border-[#E2E5E9]', 'border-b-white', '-mb-px');
+          btn.classList.remove('text-[#667085]', 'border-transparent', 'hover:text-[#111318]');
+        } else {
+          btn.classList.remove('bg-white', 'text-[#111318]', 'border-[#E2E5E9]', 'border-b-white', '-mb-px');
+          btn.classList.add('text-[#667085]', 'border-transparent', 'hover:text-[#111318]');
+        }
+      });
+      renderAll();
+    }
+
+    function setChapterScope(scope) {
+      appState.chapterScope = scope;
+      document.getElementById('chapter-select').value = scope;
+      const gridSel = document.getElementById('filter-grid-chapter');
+      if (gridSel) gridSel.value = scope;
+
+      document.querySelectorAll('.scope-chip').forEach(chip => {
+        const c = chip.getAttribute('data-chip');
+        if (c === scope) {
+          chip.classList.add('bg-[#111318]', 'text-white');
+          chip.classList.remove('text-[#667085]', 'hover:bg-[#E2E5E9]/60');
+        } else {
+          chip.classList.remove('bg-[#111318]', 'text-white');
+          chip.classList.add('text-[#667085]', 'hover:bg-[#E2E5E9]/60');
+        }
+      });
+
+      renderAll();
+    }
+
+    function renderAll() {
+      const scope = appState.chapterScope;
+      document.getElementById('dash-scope-label').textContent = scope === 'ALL' ? 'ALL_CHAPTERS' : `CHAPTER_${scope}`;
+
+      const filteredMembers = scope === 'ALL' ? appState.members : appState.members.filter(m => m.chapters.includes(scope));
+      const filteredChapters = scope === 'ALL' ? appState.chapters : appState.chapters.filter(c => c.id === scope);
+      const filteredShifts = scope === 'ALL' ? appState.shifts : appState.shifts.filter(s => s.chapter === scope);
+
+      document.getElementById('stat-volunteers').textContent = filteredMembers.length;
+      document.getElementById('stat-volunteers-note').textContent = scope === 'ALL' ? 'across 4 chapters' : `in ${scope} hub`;
+
+      const totalHours = filteredChapters.reduce((acc, c) => acc + c.hours, 0);
+      const totalQuota = filteredChapters.reduce((acc, c) => acc + c.goal, 0);
+      document.getElementById('stat-hours').textContent = totalHours.toLocaleString();
+      document.getElementById('stat-hours-note').textContent = `of ${totalQuota.toLocaleString()} quota`;
+
+      const managersCount = filteredMembers.filter(m => m.chapters.length > 1).length;
+      document.getElementById('stat-managers').textContent = managersCount;
+
+      document.getElementById('stat-events').textContent = filteredShifts.length;
+      document.getElementById('footer-summary').textContent = `${appState.members.length} records · ${appState.chapters.length} hubs`;
+
+      const progressContainer = document.getElementById('dashboard-progress-rows');
+      progressContainer.innerHTML = appState.chapters.map(ch => {
+        const pct = Math.min(Math.round((ch.hours / ch.goal) * 100), 100);
+        const active = scope === ch.id;
+        return `
+          <tr onclick="setChapterScope('${active ? 'ALL' : ch.id}')" class="${active ? 'bg-[#EFF6FF]/60' : 'hover:bg-[#F7F8FA]'} transition cursor-pointer">
+            <td class="py-2 px-3.5 font-mono text-[11px] font-medium text-[#111318]">${ch.id}</td>
+            <td class="py-2 px-3 font-medium text-[#111318]">${ch.city}</td>
+            <td class="py-2 px-3 text-[#525866]">${escapeHtml(ch.lead)}</td>
+            <td class="py-2 px-3 text-right font-mono text-[11px] text-[#344054] tabular-nums">${ch.hours} / ${ch.goal}h</td>
+            <td class="py-2 px-3.5">
+              <div class="w-full bg-[#EAECF0] rounded-[2px] h-1.5 overflow-hidden">
+                <div class="bg-[#1E40AF] h-1.5" style="width: ${pct}%"></div>
               </div>
-              <span class="text-[11px] font-medium text-gray-400">Monthly Goal</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const activityBody = document.getElementById('dashboard-activity-body');
+      const filteredActivities = scope === 'ALL' ? appState.activities : appState.activities.filter(a => a.chapter === scope);
+      activityBody.innerHTML = filteredActivities.map(act => `
+        <tr class="hover:bg-[#F7F8FA]">
+          <td class="py-2 px-3.5 font-medium text-[#111318]">${escapeHtml(act.member)}</td>
+          <td class="py-2 px-2.5"><span class="font-mono text-[11px] px-1.5 py-0.5 rounded-[3px] bg-[#F2F4F7] border border-[#E2E5E9] text-[#344054]">${act.chapter}</span></td>
+          <td class="py-2 px-2.5 text-[#525866]">${escapeHtml(act.activity)}</td>
+          <td class="py-2 px-3.5 text-right font-mono text-[11px] text-[#111318] tabular-nums">${act.hours}h</td>
+        </tr>
+      `).join('');
+
+      renderMembersGrid();
+      renderChaptersGrouped();
+      lucide.createIcons();
+    }
+
+    function renderMembersGrid() {
+      const scope = appState.chapterScope;
+      const roleFilter = document.getElementById('filter-role').value;
+      const searchQuery = document.getElementById('search-members').value.toLowerCase().trim();
+
+      let list = appState.members;
+      if (scope !== 'ALL') list = list.filter(m => m.chapters.includes(scope));
+      if (roleFilter !== 'ALL') list = list.filter(m => m.role === roleFilter);
+      if (searchQuery) {
+        list = list.filter(m =>
+          m.name.toLowerCase().includes(searchQuery) ||
+          m.email.toLowerCase().includes(searchQuery) ||
+          m.chapters.some(c => c.toLowerCase().includes(searchQuery))
+        );
+      }
+
+      document.getElementById('grid-record-count').textContent = `${list.length} ${list.length === 1 ? 'record' : 'records'}`;
+
+      const tbody = document.getElementById('members-grid-body');
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-6 text-center text-[12px] text-[#667085]">No matching records in view.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map((m, idx) => `
+        <tr class="hover:bg-[#F7F8FA] transition group h-8">
+          <td class="px-2.5 text-center sticky-col-check bg-white group-hover:bg-[#F7F8FA]">
+            <input type="checkbox" class="row-checkbox rounded-[2px] border-[#D0D5DD] text-[#1E40AF] focus:ring-0 cursor-pointer" />
+          </td>
+          <td class="px-2 text-center font-mono text-[11px] text-[#98A2B3] sticky-col-idx bg-white group-hover:bg-[#F7F8FA] tabular-nums">${idx + 1}</td>
+          <td class="px-3 font-medium text-[#111318] sticky-col-name bg-white group-hover:bg-[#F7F8FA]">
+            ${escapeHtml(m.name)}
+          </td>
+          <td class="px-3">
+            <span class="inline-block px-1.5 py-0.5 rounded-[3px] text-[11px] font-medium ${
+              m.role === 'Regional Manager'
+                ? 'bg-[#EFF6FF] text-[#1E40AF] border border-[#BFDBFE]'
+                : m.role === 'Chapter Lead'
+                  ? 'bg-[#F2F4F7] text-[#344054] border border-[#E2E5E9]'
+                  : 'text-[#525866]'
+            }">
+              ${escapeHtml(m.role)}
+            </span>
+          </td>
+          <td class="px-3">
+            <div class="flex flex-wrap items-center gap-1">
+              ${m.chapters.map(c => `<span class="font-mono px-1.5 py-0.2 rounded-[3px] text-[11px] font-medium bg-[#F7F8FA] text-[#344054] border border-[#D0D5DD]">${c}</span>`).join('')}
+            </div>
+          </td>
+          <td class="px-3 font-mono text-[11px] text-[#525866] truncate">${escapeHtml(m.email)}</td>
+          <td class="px-3 text-right font-mono text-[11px] font-medium text-[#111318] tabular-nums">${m.hours}</td>
+          <td class="px-3">
+            <span class="inline-flex items-center gap-1.5 text-[11px] text-[#344054]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>${m.status}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleSelectAll(master) {
+      document.querySelectorAll('.row-checkbox').forEach(cb => {
+        cb.checked = master.checked;
+      });
+    }
+
+    function renderChaptersGrouped() {
+      const scope = appState.chapterScope;
+      const filteredChapters = scope === 'ALL' ? appState.chapters : appState.chapters.filter(c => c.id === scope);
+      const container = document.getElementById('chapters-grouped-grid');
+
+      container.innerHTML = filteredChapters.map(ch => {
+        const chShifts = appState.shifts.filter(s => s.chapter === ch.id);
+        const memberCount = appState.members.filter(m => m.chapters.includes(ch.id)).length;
+        const pct = Math.min(Math.round((ch.hours / ch.goal) * 100), 100);
+        return `
+          <div class="bg-white border border-[#E2E5E9] rounded-[6px] overflow-hidden flex flex-col">
+            <div class="px-3.5 py-2.5 bg-[#F7F8FA] border-b border-[#E2E5E9] flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-[3px] bg-[#111318] text-white">${ch.id}</span>
+                <span class="text-[13px] font-semibold text-[#111318]">${ch.city}</span>
+              </div>
+              <span class="font-mono text-[11px] text-[#667085] tabular-nums">${memberCount} members · ${ch.hours}/${ch.goal}h</span>
             </div>
 
-            <div id="dashboard-progress-rows" class="space-y-3.5"></div>
-          </div>
+            <div class="px-3.5 py-2 border-b border-[#E2E5E9] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525866]">
+              <span>Hub: <strong class="font-medium text-[#111318]">${escapeHtml(ch.hub)}</strong></span>
+              <span>Lead: <strong class="font-medium text-[#111318]">${escapeHtml(ch.lead)}</strong></span>
+            </div>
 
-          <div class="mt-5 pt-3.5 border-t border-[#E5E7EB] flex items-center justify-between text-xs">
-            <span class="text-gray-400">Updated live from shift logs</span>
-            <button onclick="switchTab('chapters')" class="text-[#2563EB] hover:text-[#1D4ED8] font-medium inline-flex items-center gap-1 cursor-pointer">
-              Chapters &amp; Events <i data-lucide="arrow-right" class="w-3.5 h-3
+            <div class="w-full bg-[#EAECF0] h-1">
+              <div class="bg-[#1E40AF] h-1" style="width: ${pct}%"></div>
+            </div>
+
+            <table class="w-full text-left border-collapse text-[12px]">
+              <thead>
+                <tr class="border-b border-[#E2E5E9] text-[10px] font-mono uppercase text-[#667085]">
+                  <th class="py-1.5 px-3.5">Shift</th>
+                  <th class="py-1.5 px-2">Schedule</th>
+                  <th class="py-1.5 px-2 text-right">Cap</th>
+                  <th class="py-1.5 px-3.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E2E5E9]">
+                ${chShifts.map(s => `
+                  <tr class="hover:bg-[#F7F8FA]">
+                    <td class="py-2 px-3.5 font-medium text-[#111318]">${escapeHtml(s.title)}</td>
+                    <td class="py-2 px-2 font-mono text-[11px] text-[#667085] whitespace-nowrap">${escapeHtml(s.date)}</td>
+                    <td class="py-2 px-2 text-right font-mono text-[11px] text-[#525866] tabular-nums">${s.spots}</td>
+                    <td class="py-2 px-3.5 text-right">
+                      <button onclick="toggleShiftJoin('${s.id}')" class="px-2 py-0.5 rounded-[3px] text-[11px] font-medium transition cursor-pointer ${
+                        s.joined
+                          ? 'bg-[#EFF6FF] text-[#1E40AF] border border-[#BFDBFE]'
+                          : 'bg-white text-[#111318] border border-[#D0D5DD] hover:bg-[#F7F8FA]'
+                      }">
+                        ${s.joined ? 'Enrolled' : 'Join'}
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleShiftJoin(shiftId) {
+      const shift = appState.shifts.find(s => s.id === shiftId);
+      if (shift) {
+        shift.joined = !shift.joined;
+        showToast(shift.joined ? `Enrolled in ${shift.title}` : `Removed from ${shift.title}`);
+        renderAll();
+      }
+    }
+
+    function openSignUpModal() {
+      document.getElementById('signup-modal').classList.remove('hidden');
+      document.getElementById('signup-modal').classList.add('flex');
+    }
+
+    function closeSignUpModal() {
+      document.getElementById('signup-modal').classList.add('hidden');
+      document.getElementById('signup-modal').classList.remove('flex');
+    }
+
+    function checkAllChapters() {
+      document.querySelectorAll('input[name="chapter-access"]').forEach(cb => cb.checked = true);
+    }
+
+    function onRoleSelectChange(role) {
+      if (role === 'Regional Manager') {
+        checkAllChapters();
+      }
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const role = document.getElementById('input-role').value;
+      const chapters = Array.from(document.querySelectorAll('input[name="chapter-access"]:checked')).map(cb => cb.value);
+
+      if (chapters.length === 0) {
+        showToast('Select at least one chapter.');
+        return;
+      }
+
+      appState.members.unshift({
+        id: Date.now(),
+        name,
+        role,
+        chapters,
+        email,
+        hours: 0,
+        status: 'Active'
+      });
+
+      appState.currentUser = { name, role, chapters };
+      document.getElementById('active-user-text').textContent = `${name} · ${role}`;
+
+      closeSignUpModal();
+      showToast(`Inserted record: ${name}`);
+      renderAll();
+      e.target.reset();
+    }
+
+    function resetWorkspace() {
+      appState = JSON.parse(JSON.stringify(INITIAL_DATA));
+      document.getElementById('active-user-text').textContent = 'Elena Rostova · Regional Manager';
+      setChapterScope('ALL');
+      showToast('Database reset to seed state');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-[#111318] text-white font-mono text-[11px] px-3 py-1.5 rounded-[4px] border border-[#344054] shadow-sm pointer-events-auto transition-opacity duration-200';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 200);
+      }, 2400);
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setChapterScope('ALL');
+      switchTab('overview');
+    });
+  </script>
+</body>
+</html>
