@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,25 +7,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           },
           colors: {
-            zinc: {
-              950: '#09090b',
-              900: '#121217',
-              850: '#18181f',
-              800: '#27272a',
-              700: '#3f3f46',
-            },
             blue: {
               600: '#2563eb',
               700: '#1d4ed8',
@@ -48,21 +40,21 @@
     }
     .airtable-grid th,
     .airtable-grid td {
-      border-right: 1px solid #27272a;
-      border-bottom: 1px solid #27272a;
+      border-right: 1px solid #E2E5E9;
+      border-bottom: 1px solid #E2E5E9;
       height: 34px;
       padding: 0 12px;
       font-size: 12px;
       white-space: nowrap;
     }
     .airtable-grid thead th {
-      background-color: #121217;
-      border-top: 1px solid #27272a;
+      background-color: #F8F9FA;
+      border-top: 1px solid #E2E5E9;
       position: sticky;
       top: 0;
       z-index: 15;
       font-weight: 500;
-      color: #a1a1aa;
+      color: #525866;
     }
     .sticky-col-check {
       position: sticky;
@@ -86,35 +78,35 @@
     .airtable-grid thead th.sticky-col-idx,
     .airtable-grid thead th.sticky-col-name {
       z-index: 20;
-      background-color: #121217;
+      background-color: #F8F9FA;
     }
   </style>
 </head>
-<body class="bg-[#09090b] text-zinc-100 font-sans antialiased selection:bg-blue-900 selection:text-white min-h-screen flex flex-col">
+<body class="bg-white text-[#111318] font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
 
   <div id="toast-container" class="fixed bottom-3 right-3 z-50 flex flex-col gap-1.5 pointer-events-none"></div>
 
   <!-- Top Workspace Header -->
-  <header class="sticky top-0 z-30 bg-[#121217] border-b border-zinc-800">
+  <header class="sticky top-0 z-30 bg-white border-b border-[#E2E5E9]">
     <div class="w-full px-4 h-11 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <a href="#lessons" onclick="switchTab('lessons'); return false;" class="flex items-center gap-2 shrink-0 group">
           <div class="w-5 h-5 rounded-[4px] bg-blue-600 text-white flex items-center justify-center font-mono text-[11px] font-bold">S</div>
-          <span class="text-[13px] font-semibold tracking-tight text-zinc-100">STEMsters Airtable</span>
+          <span class="text-[13px] font-semibold tracking-tight text-[#111318]">STEMsters Airtable</span>
         </a>
 
-        <span class="text-zinc-700 text-xs">/</span>
+        <span class="text-[#D0D5DD] text-xs">/</span>
         
-        <button onclick="openCopyBaseModal()" class="px-2 py-0.5 rounded-[4px] bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-[11px] font-medium transition flex items-center gap-1.5 cursor-pointer">
+        <button onclick="openCopyBaseModal()" class="px-2 py-0.5 rounded-[4px] bg-[#F8F9FA] hover:bg-[#F0F2F5] border border-[#E2E5E9] text-[#344054] text-[11px] font-medium transition flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="copy" class="w-3 h-3"></i>
           <span>Copy base</span>
         </button>
       </div>
 
       <div class="flex items-center gap-3 shrink-0">
-        <div id="active-user-pill" class="hidden md:flex items-center gap-1.5 text-[11px] font-medium text-zinc-300 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-[4px]">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          <span id="active-user-text">Elena Rostova · Regional Manager</span>
+        <div id="active-user-pill" class="hidden md:flex items-center gap-1.5 text-[11px] font-medium text-[#344054] bg-[#F8F9FA] border border-[#E2E5E9] px-2.5 py-1 rounded-[4px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span id="active-user-text">Aiden Vance · Regional Director</span>
         </div>
 
         <button onclick="openSignUpModal()" class="px-2.5 py-1 rounded-[4px] bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-medium transition flex items-center gap-1.5 cursor-pointer">
@@ -125,7 +117,7 @@
     </div>
 
     <!-- Attached Table Tabs Bar -->
-    <div class="w-full px-4 bg-[#09090b] border-t border-zinc-800 flex items-center justify-between overflow-x-auto h-9">
+    <div class="w-full px-4 bg-[#F8F9FA] border-t border-[#E2E5E9] flex items-center justify-between overflow-x-auto h-9">
       <nav class="flex items-center gap-1" aria-label="Airtable Tables">
         <button data-tab="lessons" onclick="switchTab('lessons')" class="air-tab px-3 py-1 text-[12px] font-medium rounded-t-[5px] transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
           <i data-lucide="table" class="w-3.5 h-3.5"></i>
@@ -141,7 +133,7 @@
         </button>
       </nav>
 
-      <div class="hidden lg:flex items-center gap-3 text-[11px] font-mono text-zinc-500">
+      <div class="hidden lg:flex items-center gap-3 text-[11px] font-mono text-[#667085]">
         <span>BASE: stemsters_ops_db</span>
       </div>
     </div>
@@ -151,24 +143,24 @@
   <main class="flex-1 w-full flex flex-col">
 
     <!-- ==================== VIEW 1: LESSONS & CHAPTER VIEWS ==================== -->
-    <section id="view-lessons" class="tab-panel flex-1 flex flex-col bg-[#09090b]">
+    <section id="view-lessons" class="tab-panel flex-1 flex flex-col bg-white">
       <!-- Views Toolbar -->
-      <div class="border-b border-zinc-800 px-4 h-10 flex items-center justify-between gap-2 bg-[#121217] text-[12px]">
+      <div class="border-b border-[#E2E5E9] px-4 h-10 flex items-center justify-between gap-2 bg-white text-[12px]">
         <div class="flex items-center gap-2 overflow-x-auto">
-          <button onclick="toggleSidebar()" class="px-2.5 py-1 rounded-[4px] hover:bg-zinc-800 text-zinc-300 flex items-center gap-1.5 transition cursor-pointer">
-            <i data-lucide="panel-left" class="w-4 h-4 text-zinc-400"></i>
+          <button onclick="toggleSidebar()" class="px-2.5 py-1 rounded-[4px] hover:bg-[#F0F2F5] text-[#344054] flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="panel-left" class="w-4 h-4 text-[#667085]"></i>
             <span class="font-medium">Views</span>
           </button>
 
-          <span class="text-zinc-700">|</span>
+          <span class="text-[#D0D5DD]">|</span>
 
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-zinc-900 text-blue-400 border border-zinc-800 font-medium font-mono text-[11px]">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#EFF6FF] text-blue-700 border border-[#BFDBFE] font-medium font-mono text-[11px]">
             <i data-lucide="table" class="w-3.5 h-3.5"></i>
-            <span id="active-view-title">marlborough-lessons</span>
+            <span id="active-view-title">oak-ridge-lessons</span>
             <i data-lucide="chevron-down" class="w-3 h-3 opacity-70"></i>
           </div>
 
-          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-zinc-900 text-zinc-400 border border-zinc-800 font-mono text-[11px]">
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#F8F9FA] text-[#667085] border border-[#E2E5E9] font-mono text-[11px]">
             <i data-lucide="filter" class="w-3.5 h-3.5"></i>
             <span>Filtered by Chapter</span>
           </div>
@@ -176,8 +168,8 @@
 
         <div class="flex items-center gap-2">
           <div class="relative w-44 sm:w-60">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="search-lessons" oninput="renderLessonsGrid()" placeholder="Find a lesson..." class="w-full pl-8 pr-2.5 py-1 rounded-[4px] bg-zinc-900 border border-zinc-800 text-[12px] text-zinc-100 placeholder:text-zinc-600 focus:bg-zinc-950 focus:outline-none focus:border-blue-600" />
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#98A2B3] absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-lessons" oninput="renderLessonsGrid()" placeholder="Find a lesson..." class="w-full pl-8 pr-2.5 py-1 rounded-[4px] bg-[#F8F9FA] border border-[#E2E5E9] text-[12px] text-[#111318] placeholder:text-[#98A2B3] focus:bg-white focus:outline-none focus:border-blue-600" />
           </div>
         </div>
       </div>
@@ -186,25 +178,25 @@
       <div class="flex-1 flex overflow-hidden">
         
         <!-- Left Sidebar: Chapter Views List -->
-        <aside id="views-sidebar" class="w-64 bg-[#121217] border-r border-zinc-800 flex flex-col shrink-0 transition-all duration-200">
-          <div class="px-3 py-2.5 border-b border-zinc-800 flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider font-mono">Chapter Views</span>
-            <button onclick="openNewLessonModal()" class="text-[11px] text-blue-400 hover:underline font-mono">+ Add lesson</button>
+        <aside id="views-sidebar" class="w-64 bg-[#F8F9FA] border-r border-[#E2E5E9] flex flex-col shrink-0 transition-all duration-200">
+          <div class="px-3 py-2.5 border-b border-[#E2E5E9] flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-[#667085] uppercase tracking-wider font-mono">Chapter Views</span>
+            <button onclick="openNewLessonModal()" class="text-[11px] text-blue-600 hover:underline font-mono">+ Add lesson</button>
           </div>
           <div id="chapter-views-list" class="flex-1 overflow-y-auto p-1.5 space-y-0.5"></div>
         </aside>
 
         <!-- Right Spreadsheet Grid Area -->
-        <div class="flex-1 overflow-auto bg-[#09090b] flex flex-col">
+        <div class="flex-1 overflow-auto bg-white flex flex-col">
           <div class="flex-1 overflow-auto">
             <table class="airtable-grid w-full text-left font-mono">
               <thead>
                 <tr>
                   <th class="w-9 px-2 text-center sticky-col-check">
-                    <input type="checkbox" onclick="toggleSelectAllLessons(this)" class="rounded border-zinc-700 bg-zinc-900 text-blue-600 focus:ring-0 cursor-pointer" />
+                    <input type="checkbox" onclick="toggleSelectAllLessons(this)" class="rounded border-[#D0D5DD] bg-white text-blue-600 focus:ring-0 cursor-pointer" />
                   </th>
-                  <th class="w-10 px-2 text-center text-[11px] text-zinc-500 sticky-col-idx">#</th>
-                  <th class="min-w-[180px] px-3 sticky-col-name bg-[#121217]">Lesson Name</th>
+                  <th class="w-10 px-2 text-center text-[11px] text-[#98A2B3] sticky-col-idx">#</th>
+                  <th class="min-w-[180px] px-3 sticky-col-name bg-[#F8F9FA]">Lesson Name</th>
                   <th class="min-w-[160px] px-3">Project Name</th>
                   <th class="min-w-[170px] px-3">Chapter View</th>
                   <th class="min-w-[240px] px-3">Center Address</th>
@@ -218,20 +210,20 @@
           </div>
           
           <!-- Bottom Footer Status -->
-          <div class="px-4 py-2 border-t border-zinc-800 bg-[#121217] flex items-center justify-between text-[11px] text-zinc-400 font-mono">
+          <div class="px-4 py-2 border-t border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between text-[11px] text-[#667085] font-mono">
             <span id="lesson-count-badge">14 lessons</span>
-            <button onclick="openNewLessonModal()" class="text-blue-400 hover:underline">+ New record</button>
+            <button onclick="openNewLessonModal()" class="text-blue-600 hover:underline">+ New record</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== VIEW 2: SIGNUPS & MEMBERS ==================== -->
-    <section id="view-signups" class="tab-panel hidden flex-1 flex flex-col bg-[#09090b]">
-      <div class="border-b border-zinc-800 px-4 h-10 flex items-center justify-between bg-[#121217] text-[12px]">
+    <section id="view-signups" class="tab-panel hidden flex-1 flex flex-col bg-white">
+      <div class="border-b border-[#E2E5E9] px-4 h-10 flex items-center justify-between bg-white text-[12px]">
         <div class="flex items-center gap-3">
-          <span class="font-semibold text-zinc-100 font-mono">Volunteers &amp; Multi-Chapter Management Roster</span>
-          <select id="filter-signup-role" onchange="renderSignupsGrid()" class="px-2.5 py-1 rounded-[4px] border border-zinc-800 bg-zinc-900 text-[11px] font-mono text-zinc-300 focus:outline-none cursor-pointer">
+          <span class="font-semibold text-[#111318] font-mono">Volunteers &amp; Multi-Chapter Management Roster</span>
+          <select id="filter-signup-role" onchange="renderSignupsGrid()" class="px-2.5 py-1 rounded-[4px] border border-[#E2E5E9] bg-[#F8F9FA] text-[11px] font-mono text-[#344054] focus:outline-none cursor-pointer">
             <option value="ALL">Role: All</option>
             <option value="Regional Manager">Regional Manager</option>
             <option value="Chapter Lead">Chapter Lead</option>
@@ -249,10 +241,10 @@
           <thead>
             <tr>
               <th class="w-9 px-2 text-center sticky-col-check">
-                <input type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-blue-600 focus:ring-0 cursor-pointer" />
+                <input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-blue-600 focus:ring-0 cursor-pointer" />
               </th>
-              <th class="w-10 px-2 text-center text-[11px] text-zinc-500 sticky-col-idx">#</th>
-              <th class="min-w-[180px] px-3 sticky-col-name bg-[#121217]">Full Name</th>
+              <th class="w-10 px-2 text-center text-[11px] text-[#98A2B3] sticky-col-idx">#</th>
+              <th class="min-w-[180px] px-3 sticky-col-name bg-[#F8F9FA]">Full Name</th>
               <th class="min-w-[160px] px-3">Permission Role</th>
               <th class="min-w-[220px] px-3">Chapter Access Permissions</th>
               <th class="min-w-[210px] px-3">Email Address</th>
@@ -266,36 +258,36 @@
     </section>
 
     <!-- ==================== VIEW 3: DASHBOARD ==================== -->
-    <section id="view-dashboard" class="tab-panel hidden flex-1 flex flex-col bg-[#09090b]">
-      <div class="border-b border-zinc-800 px-6 h-12 flex items-center justify-between bg-[#121217] text-[13px]">
-        <h1 class="font-bold text-zinc-100 font-mono">STEMsters Operations Dashboard</h1>
+    <section id="view-dashboard" class="tab-panel hidden flex-1 flex flex-col bg-white">
+      <div class="border-b border-[#E2E5E9] px-6 h-12 flex items-center justify-between bg-white text-[13px]">
+        <h1 class="font-bold text-[#111318] font-mono">STEMsters Operations Dashboard</h1>
         <button onclick="switchTab('lessons')" class="px-3 py-1 rounded-[4px] bg-blue-600 text-white text-xs font-mono font-medium cursor-pointer">Back to Lessons Grid</button>
       </div>
 
       <div class="p-6 max-w-[1400px] w-full mx-auto space-y-6">
         <!-- Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-[#121217] p-4 rounded-lg border border-zinc-800">
-            <div class="text-xs font-mono text-zinc-400 uppercase">Active Chapters</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-zinc-100" id="dash-stat-chapters">6</div>
+          <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
+            <div class="text-xs font-mono text-[#667085] uppercase">Active Chapters</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-chapters">6</div>
           </div>
-          <div class="bg-[#121217] p-4 rounded-lg border border-zinc-800">
-            <div class="text-xs font-mono text-zinc-400 uppercase">Total Volunteers</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-zinc-100" id="dash-stat-volunteers">8</div>
+          <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
+            <div class="text-xs font-mono text-[#667085] uppercase">Total Volunteers</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-volunteers">8</div>
           </div>
-          <div class="bg-[#121217] p-4 rounded-lg border border-zinc-800">
-            <div class="text-xs font-mono text-zinc-400 uppercase">Multi-Chapter Managers</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-zinc-100" id="dash-stat-managers">3</div>
+          <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
+            <div class="text-xs font-mono text-[#667085] uppercase">Multi-Chapter Managers</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-managers">3</div>
           </div>
-          <div class="bg-[#121217] p-4 rounded-lg border border-zinc-800">
-            <div class="text-xs font-mono text-zinc-400 uppercase">Curriculum Lessons</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-zinc-100" id="dash-stat-lessons">14</div>
+          <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
+            <div class="text-xs font-mono text-[#667085] uppercase">Curriculum Lessons</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-lessons">14</div>
           </div>
         </div>
 
         <!-- Chapter Quota Progress -->
-        <div class="bg-[#121217] rounded-lg border border-zinc-800 p-5">
-          <h2 class="text-xs font-mono font-semibold text-zinc-300 uppercase tracking-wider mb-4">Chapter Hour Goals &amp; Progress</h2>
+        <div class="bg-[#F8F9FA] rounded-lg border border-[#E2E5E9] p-5">
+          <h2 class="text-xs font-mono font-semibold text-[#344054] uppercase tracking-wider mb-4">Chapter Hour Goals &amp; Progress</h2>
           <div id="dashboard-chapter-progress" class="space-y-4"></div>
         </div>
       </div>
@@ -304,47 +296,47 @@
   </main>
 
   <!-- Copy Base Modal -->
-  <div id="copy-base-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-[1px] p-4">
-    <div class="bg-[#121217] rounded-lg border border-zinc-800 shadow-2xl w-full max-w-sm overflow-hidden p-5 space-y-4 font-mono">
+  <div id="copy-base-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-lg border border-[#E2E5E9] shadow-xl w-full max-w-sm overflow-hidden p-5 space-y-4 font-mono">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-zinc-100">Copy STEMsters Airtable Base</h3>
-        <button onclick="closeCopyBaseModal()" class="text-zinc-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <h3 class="text-sm font-bold text-[#111318]">Copy STEMsters Airtable Base</h3>
+        <button onclick="closeCopyBaseModal()" class="text-[#667085] hover:text-[#111318] cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <p class="text-xs text-zinc-400">This will duplicate all 14 lessons and volunteer records into your workspace.</p>
+      <p class="text-xs text-[#667085]">This will duplicate all 14 lessons and volunteer records into your workspace.</p>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeCopyBaseModal()" class="px-3 py-1.5 rounded text-xs border border-zinc-700 text-zinc-300 cursor-pointer">Cancel</button>
+        <button onclick="closeCopyBaseModal()" class="px-3 py-1.5 rounded text-xs border border-[#E2E5E9] text-[#344054] cursor-pointer">Cancel</button>
         <button onclick="confirmCopyBase()" class="px-3 py-1.5 rounded text-xs bg-blue-600 font-semibold text-white cursor-pointer">Copy base</button>
       </div>
     </div>
   </div>
 
   <!-- Sign Up Modal -->
-  <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-[1px] p-4">
-    <div class="bg-[#121217] rounded-lg border border-zinc-800 shadow-2xl w-full max-w-md overflow-hidden font-mono text-xs">
-      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+  <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-lg border border-[#E2E5E9] shadow-xl w-full max-w-md overflow-hidden font-mono text-xs">
+      <div class="px-5 py-4 border-b border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between">
         <div>
-          <h2 class="font-bold text-zinc-100">Register Volunteer or Manager</h2>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Assign single or multi-chapter access permissions</p>
+          <h2 class="font-bold text-[#111318]">Register Volunteer or Manager</h2>
+          <p class="text-[11px] text-[#667085] mt-0.5">Assign single or multi-chapter access permissions</p>
         </div>
-        <button onclick="closeSignUpModal()" class="p-1 rounded text-zinc-400 hover:text-white cursor-pointer">
+        <button onclick="closeSignUpModal()" class="p-1 rounded text-[#667085] hover:text-[#111318] cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <form onsubmit="handleSignUp(event)" class="p-5 space-y-4">
         <div>
-          <label class="block text-zinc-400 mb-1">Full Name</label>
-          <input type="text" id="input-name" required placeholder="e.g. Jordan Kim" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-blue-600" />
+          <label class="block text-[#344054] mb-1">Full Name</label>
+          <input type="text" id="input-name" required placeholder="e.g. Jordan Kim" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
         </div>
 
         <div>
-          <label class="block text-zinc-400 mb-1">Email Address</label>
-          <input type="email" id="input-email" required placeholder="jordan@stemsters.org" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-blue-600" />
+          <label class="block text-[#344054] mb-1">Email Address</label>
+          <input type="email" id="input-email" required placeholder="jordan@stemsters.org" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
         </div>
 
         <div>
-          <label class="block text-zinc-400 mb-1">Role</label>
-          <select id="input-role" onchange="onRoleChange(this.value)" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none cursor-pointer">
+          <label class="block text-[#344054] mb-1">Role</label>
+          <select id="input-role" onchange="onRoleChange(this.value)" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none cursor-pointer">
             <option value="Volunteer">Volunteer</option>
             <option value="Chapter Lead">Chapter Lead</option>
             <option value="Regional Manager">Regional Manager (Multi-Chapter Access)</option>
@@ -353,31 +345,31 @@
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="text-zinc-400">Chapter Access</label>
-            <button type="button" onclick="selectAllChapters(true)" class="text-[11px] text-blue-400 hover:underline cursor-pointer">Select all</button>
+            <label class="text-[#344054]">Chapter Access</label>
+            <button type="button" onclick="selectAllChapters(true)" class="text-[11px] text-blue-600 hover:underline cursor-pointer">Select all</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <label class="flex items-center gap-2 p-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="marlborough" checked class="rounded border-zinc-700 bg-zinc-800 text-blue-600" />
-              <span>Marlborough</span>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="oak-ridge" checked class="rounded border-[#D0D5DD] text-blue-600" />
+              <span>Oak Ridge</span>
             </label>
-            <label class="flex items-center gap-2 p-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="denver-east" class="rounded border-zinc-700 bg-zinc-800 text-blue-600" />
-              <span>Denver East</span>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="pine-crest" class="rounded border-[#D0D5DD] text-blue-600" />
+              <span>Pine Crest</span>
             </label>
-            <label class="flex items-center gap-2 p-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="diamond-bar" class="rounded border-zinc-700 bg-zinc-800 text-blue-600" />
-              <span>Diamond Bar</span>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="maple-grove" class="rounded border-[#D0D5DD] text-blue-600" />
+              <span>Maple Grove</span>
             </label>
-            <label class="flex items-center gap-2 p-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="enka" class="rounded border-zinc-700 bg-zinc-800 text-blue-600" />
-              <span>Enka</span>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
+              <input type="checkbox" name="chapter-access" value="summit-peak" class="rounded border-[#D0D5DD] text-blue-600" />
+              <span>Summit Peak</span>
             </label>
           </div>
         </div>
 
-        <div class="pt-3 border-t border-zinc-800 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeSignUpModal()" class="px-3 py-1.5 rounded text-zinc-400 hover:bg-zinc-800 cursor-pointer">Cancel</button>
+        <div class="pt-3 border-t border-[#E2E5E9] flex items-center justify-end gap-2">
+          <button type="button" onclick="closeSignUpModal()" class="px-3 py-1.5 rounded text-[#344054] hover:bg-[#F0F2F5] cursor-pointer">Cancel</button>
           <button type="submit" class="px-4 py-1.5 rounded bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer">Save Record</button>
         </div>
       </form>
@@ -385,47 +377,47 @@
   </div>
 
   <!-- New Lesson Modal -->
-  <div id="lesson-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-[1px] p-4">
-    <div class="bg-[#121217] rounded-lg border border-zinc-800 shadow-2xl w-full max-w-md overflow-hidden font-mono text-xs">
-      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
-        <h2 class="font-bold text-zinc-100">Add Lesson Record</h2>
-        <button onclick="closeNewLessonModal()" class="text-zinc-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-lg border border-[#E2E5E9] shadow-xl w-full max-w-md overflow-hidden font-mono text-xs">
+      <div class="px-5 py-4 border-b border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between">
+        <h2 class="font-bold text-[#111318]">Add Lesson Record</h2>
+        <button onclick="closeNewLessonModal()" class="text-[#667085] hover:text-[#111318] cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <form onsubmit="handleCreateLesson(event)" class="p-5 space-y-4">
         <div>
-          <label class="block text-zinc-400 mb-1">Lesson Name</label>
-          <input type="text" id="l-name" required placeholder="Lesson #8" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-blue-600" />
+          <label class="block text-[#344054] mb-1">Lesson Name</label>
+          <input type="text" id="l-name" required placeholder="Lesson #8" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
         </div>
         <div>
-          <label class="block text-zinc-400 mb-1">Project Name</label>
-          <input type="text" id="l-project" required placeholder="Solar Rover" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-blue-600" />
+          <label class="block text-[#344054] mb-1">Project Name</label>
+          <input type="text" id="l-project" required placeholder="Solar Rover" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
         </div>
         <div>
-          <label class="block text-zinc-400 mb-1">Chapter</label>
-          <select id="l-chapter" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none cursor-pointer">
-            <option value="marlborough">marlborough-lessons</option>
-            <option value="denver-east">denver-east-lessons</option>
-            <option value="diamond-bar">diamond-bar-lessons</option>
-            <option value="enka">enka-lessons</option>
+          <label class="block text-[#344054] mb-1">Chapter</label>
+          <select id="l-chapter" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none cursor-pointer">
+            <option value="oak-ridge">oak-ridge-lessons</option>
+            <option value="pine-crest">pine-crest-lessons</option>
+            <option value="maple-grove">maple-grove-lessons</option>
+            <option value="summit-peak">summit-peak-lessons</option>
           </select>
         </div>
         <div>
-          <label class="block text-zinc-400 mb-1">Center Address</label>
-          <input type="text" id="l-address" placeholder="Good Seed Academy, 40..." class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-blue-600" />
+          <label class="block text-[#344054] mb-1">Center Address</label>
+          <input type="text" id="l-address" placeholder="Westview Community Center, 14..." class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-zinc-400 mb-1">Date</label>
-            <input type="text" id="l-date" required placeholder="9/25/2026" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100" />
+            <label class="block text-[#344054] mb-1">Date</label>
+            <input type="text" id="l-date" required placeholder="9/25/2026" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318]" />
           </div>
           <div>
-            <label class="block text-zinc-400 mb-1">Lesson Time</label>
-            <input type="text" id="l-time" required placeholder="4-5 pm" class="w-full px-3 py-2 rounded bg-zinc-900 border border-zinc-800 text-zinc-100" />
+            <label class="block text-[#344054] mb-1">Lesson Time</label>
+            <input type="text" id="l-time" required placeholder="4-5 pm" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318]" />
           </div>
         </div>
-        <div class="pt-3 border-t border-zinc-800 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeNewLessonModal()" class="px-3 py-1.5 rounded text-zinc-400 hover:bg-zinc-800 cursor-pointer">Cancel</button>
+        <div class="pt-3 border-t border-[#E2E5E9] flex items-center justify-end gap-2">
+          <button type="button" onclick="closeNewLessonModal()" class="px-3 py-1.5 rounded text-[#344054] hover:bg-[#F0F2F5] cursor-pointer">Cancel</button>
           <button type="submit" class="px-4 py-1.5 rounded bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer">Create lesson</button>
         </div>
       </form>
@@ -435,41 +427,31 @@
   <script>
     const INITIAL_DATA = {
       activeTab: 'lessons',
-      activeChapterView: 'marlborough',
+      activeChapterView: 'oak-ridge',
       sidebarOpen: true,
       chapters: [
-        { id: 'denver-east', name: 'denver-east-lessons', city: 'Denver East', lead: 'Marcus Chen', hours: 720, goal: 850 },
-        { id: 'diamond-bar', name: 'diamond-bar-lessons', city: 'Diamond Bar', lead: 'David Okafor', hours: 490, goal: 600 },
-        { id: 'enka', name: 'enka-lessons', city: 'Enka', lead: 'Sophia Patel', hours: 410, goal: 500 },
-        { id: 'folsom', name: 'folsom-lessons', city: 'Folsom', lead: 'Marcus Chen', hours: 610, goal: 700 },
-        { id: 'foothill', name: 'foothill-lessons', city: 'Foothill', lead: 'David Okafor', hours: 340, goal: 400 },
-        { id: 'marlborough', name: 'marlborough-lessons', city: 'Marlborough', lead: 'Elena Rostova', hours: 640, goal: 800 }
+        { id: 'pine-crest', name: 'pine-crest-lessons', city: 'Pine Crest Academy', lead: 'Marcus Chen', hours: 720, goal: 850 },
+        { id: 'maple-grove', name: 'maple-grove-lessons', city: 'Maple Grove High', lead: 'David Okafor', hours: 490, goal: 600 },
+        { id: 'summit-peak', name: 'summit-peak-lessons', city: 'Summit Peak Institute', lead: 'Sophia Patel', hours: 410, goal: 500 },
+        { id: 'oak-ridge', name: 'oak-ridge-lessons', city: 'Oak Ridge High', lead: 'Aiden Vance', hours: 640, goal: 800 }
       ],
       members: [
-        { id: 1, name: 'Elena Rostova', role: 'Regional Manager', chapters: ['marlborough', 'denver-east', 'diamond-bar', 'enka', 'folsom', 'foothill'], email: 'elena.rostova@stemsters.org', hours: 318, status: 'Active' },
-        { id: 2, name: 'Marcus Chen', role: 'Regional Manager', chapters: ['marlborough', 'denver-east', 'diamond-bar'], email: 'marcus.chen@stemsters.org', hours: 254, status: 'Active' },
-        { id: 3, name: 'David Okafor', role: 'Chapter Lead', chapters: ['diamond-bar', 'enka'], email: 'david.okafor@stemsters.org', hours: 186, status: 'Active' },
-        { id: 4, name: 'Sophia Patel', role: 'Chapter Lead', chapters: ['enka'], email: 'sophia.patel@stemsters.org', hours: 172, status: 'Active' },
-        { id: 5, name: 'Maya Lin', role: 'Volunteer', chapters: ['folsom'], email: 'maya.lin@stemsters.org', hours: 96, status: 'Active' },
-        { id: 6, name: 'Liam O’Connor', role: 'Volunteer', chapters: ['foothill'], email: 'liam.oconnor@stemsters.org', hours: 74, status: 'Active' },
-        { id: 7, name: 'Priya Nair', role: 'Volunteer', chapters: ['denver-east'], email: 'priya.nair@stemsters.org', hours: 62, status: 'Active' },
-        { id: 8, name: 'Carlos Mendez', role: 'Volunteer', chapters: ['marlborough'], email: 'carlos.mendez@stemsters.org', hours: 48, status: 'Active' }
+        { id: 1, name: 'Aiden Vance', role: 'Regional Director', chapters: ['oak-ridge', 'pine-crest', 'maple-grove', 'summit-peak'], email: 'aiden.vance@stemsters.org', hours: 318, status: 'Active' },
+        { id: 2, name: 'Marcus Chen', role: 'Regional Manager', chapters: ['oak-ridge', 'pine-crest'], email: 'marcus.chen@stemsters.org', hours: 254, status: 'Active' },
+        { id: 3, name: 'David Okafor', role: 'Chapter Lead', chapters: ['maple-grove', 'summit-peak'], email: 'david.okafor@stemsters.org', hours: 186, status: 'Active' },
+        { id: 4, name: 'Sophia Patel', role: 'Chapter Lead', chapters: ['summit-peak'], email: 'sophia.patel@stemsters.org', hours: 172, status: 'Active' },
+        { id: 5, name: 'Maya Lin', role: 'Volunteer', chapters: ['oak-ridge'], email: 'maya.lin@stemsters.org', hours: 96, status: 'Active' },
+        { id: 6, name: 'Liam O’Connor', role: 'Volunteer', chapters: ['pine-crest'], email: 'liam.oconnor@stemsters.org', hours: 74, status: 'Active' }
       ],
       lessons: [
-        { id: 1, name: 'Lesson #1', project: '', chapter: 'marlborough', address: '', date: '9/10/2020', time: '4-5 pm', tz: 'PDT' },
-        { id: 2, name: 'Lesson #2', project: '', chapter: 'marlborough', address: '', date: '9/18/2020', time: '4-5 pm', tz: 'PDT' },
-        { id: 3, name: 'Lesson #3', project: 'Card Flick', chapter: 'marlborough', address: 'Good Seed Academy, 40...', date: '9/25/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 4, name: 'Lesson #4', project: '', chapter: 'marlborough', address: '', date: '10/2/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 5, name: 'Lesson #5', project: '', chapter: 'marlborough', address: '', date: '10/9/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 6, name: 'Lesson #4', project: 'Foil Boat', chapter: 'marlborough', address: 'Good Seed Academy, 40...', date: '10/13/2026', time: '4:15-5:15 pm', tz: 'PDT' },
-        { id: 7, name: 'Lesson #6', project: '', chapter: 'marlborough', address: '', date: '10/16/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 8, name: 'Lesson #7', project: '', chapter: 'marlborough', address: '', date: '10/23/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 9, name: 'Lesson #5', project: 'Bounce Test', chapter: 'marlborough', address: 'Good Seed Academy, 40...', date: '10/27/2026', time: '4:15-5:15 pm', tz: 'PDT' },
-        { id: 10, name: 'Lesson #6', project: 'Cup Phone', chapter: 'marlborough', address: 'Good Seed Academy, 40...', date: '11/10/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 11, name: 'Lesson #7', project: 'Skateboard', chapter: 'marlborough', address: '', date: '12/1/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 12, name: 'Lesson #8', project: 'Robot Arm', chapter: 'denver-east', address: 'Denver Science Lab, 12...', date: '9/28/2026', time: '3-4 pm', tz: 'MDT' },
-        { id: 13, name: 'Lesson #9', project: 'Bridge Load', chapter: 'diamond-bar', address: 'Diamond Center, 88...', date: '10/5/2026', time: '4-5 pm', tz: 'PDT' },
-        { id: 14, name: 'Lesson #10', project: 'Solar Car', chapter: 'enka', address: 'Enka Community Hall', date: '10/12/2026', time: '3:30-4:30 pm', tz: 'EDT' }
+        { id: 1, name: 'Lesson #1', project: '', chapter: 'oak-ridge', address: '', date: '9/10/2026', time: '4-5 pm', tz: 'PDT' },
+        { id: 2, name: 'Lesson #2', project: '', chapter: 'oak-ridge', address: '', date: '9/18/2026', time: '4-5 pm', tz: 'PDT' },
+        { id: 3, name: 'Lesson #3', project: 'Bridge Load', chapter: 'oak-ridge', address: 'Westview Center, 14...', date: '9/25/2026', time: '4-5 pm', tz: 'PDT' },
+        { id: 4, name: 'Lesson #4', project: '', chapter: 'oak-ridge', address: '', date: '10/2/2026', time: '4-5 pm', tz: 'PDT' },
+        { id: 5, name: 'Lesson #5', project: 'Solar Rover', chapter: 'oak-ridge', address: 'Westview Center, 14...', date: '10/9/2026', time: '4-5 pm', tz: 'PDT' },
+        { id: 6, name: 'Lesson #6', project: 'Hydro Turbine', chapter: 'pine-crest', address: 'North Hall, 88...', date: '9/28/2026', time: '3-4 pm', tz: 'MDT' },
+        { id: 7, name: 'Lesson #7', project: 'Circuit Board', chapter: 'maple-grove', address: 'Tech Annex, 22...', date: '10/5/2026', time: '4-5 pm', tz: 'PDT' },
+        { id: 8, name: 'Lesson #8', project: 'Wind Tunnel', chapter: 'summit-peak', address: 'Innovation Hub, 5...', date: '10/12/2026', time: '3:30-4:30 pm', tz: 'EDT' }
       ]
     };
 
@@ -483,11 +465,11 @@
       document.querySelectorAll('.air-tab').forEach(btn => {
         const isActive = btn.getAttribute('data-tab') === tabId;
         if (isActive) {
-          btn.classList.add('bg-[#09090b]', 'text-zinc-100', 'border-t', 'border-x', 'border-zinc-800');
-          btn.classList.remove('text-zinc-400', 'hover:bg-zinc-800/50');
+          btn.classList.add('bg-white', 'text-[#111318]', 'border-t', 'border-x', 'border-[#E2E5E9]');
+          btn.classList.remove('text-[#667085]', 'hover:bg-[#F0F2F5]');
         } else {
-          btn.classList.remove('bg-[#09090b]', 'text-zinc-100', 'border-t', 'border-x', 'border-zinc-800');
-          btn.classList.add('text-zinc-400', 'hover:bg-zinc-800/50');
+          btn.classList.remove('bg-white', 'text-[#111318]', 'border-t', 'border-x', 'border-[#E2E5E9]');
+          btn.classList.add('text-[#667085]', 'hover:bg-[#F0F2F5]');
         }
       });
       renderAll();
@@ -525,12 +507,12 @@
       container.innerHTML = appState.chapters.map(ch => {
         const isActive = appState.activeChapterView === ch.id;
         return `
-          <button onclick="setChapterView('${ch.id}')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[12px] font-mono flex items-center justify-between transition cursor-pointer ${isActive ? 'bg-zinc-800 text-blue-400 font-medium' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'}">
+          <button onclick="setChapterView('${ch.id}')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[12px] font-mono flex items-center justify-between transition cursor-pointer ${isActive ? 'bg-[#EFF6FF] text-blue-600 font-medium' : 'text-[#344054] hover:bg-[#F0F2F5]'}">
             <div class="flex items-center gap-2 truncate">
               <i data-lucide="table" class="w-3.5 h-3.5 shrink-0 opacity-70"></i>
               <span class="truncate">${ch.name}</span>
             </div>
-            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>' : ''}
+            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>' : ''}
           </button>
         `;
       }).join('');
@@ -549,20 +531,20 @@
 
       const tbody = document.getElementById('lessons-grid-body');
       tbody.innerHTML = list.map((l, idx) => {
-        const rowBg = idx % 2 === 0 ? 'bg-[#09090b]' : 'bg-[#121217]/50';
+        const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#FAFAFA]';
         return `
-          <tr class="${rowBg} hover:bg-zinc-800/40 transition">
-            <td class="text-center"><input type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-blue-600" /></td>
-            <td class="text-center text-zinc-500">${idx + 1}</td>
-            <td class="font-medium text-zinc-100 bg-[#121217]">${escapeHtml(l.name)}</td>
+          <tr class="${rowBg} hover:bg-[#F0F2F5]/50 transition">
+            <td class="text-center"><input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-blue-600" /></td>
+            <td class="text-center text-[#98A2B3]">${idx + 1}</td>
+            <td class="font-medium text-[#111318] bg-[#F8F9FA]">${escapeHtml(l.name)}</td>
             <td>
-              ${l.project ? `<span class="px-2 py-0.5 rounded-[3px] text-[11px] bg-zinc-800 text-zinc-200 border border-zinc-700">${escapeHtml(l.project)}</span>` : '<span class="text-zinc-600">—</span>'}
+              ${l.project ? `<span class="px-2 py-0.5 rounded-[3px] text-[11px] bg-[#F3E8FF] text-[#7C3AED] border border-[#E9D5FF]">${escapeHtml(l.project)}</span>` : '<span class="text-[#98A2B3]">—</span>'}
             </td>
-            <td><span class="px-2 py-0.5 rounded-[3px] text-[11px] bg-zinc-800 text-blue-400 border border-zinc-700">${escapeHtml(appState.chapters.find(c => c.id === l.chapter)?.name || l.chapter)}</span></td>
-            <td class="text-zinc-400 truncate">${l.address ? escapeHtml(l.address) : '<span class="text-zinc-600">—</span>'}</td>
-            <td class="text-zinc-400">${escapeHtml(l.date)}</td>
-            <td class="text-zinc-400">${escapeHtml(l.time)}</td>
-            <td><span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[10px]">${l.tz}</span></td>
+            <td><span class="px-2 py-0.5 rounded-[3px] text-[11px] bg-[#EFF6FF] text-blue-600 border border-[#BFDBFE]">${escapeHtml(appState.chapters.find(c => c.id === l.chapter)?.name || l.chapter)}</span></td>
+            <td class="text-[#525866] truncate">${l.address ? escapeHtml(l.address) : '<span class="text-[#98A2B3]">—</span>'}</td>
+            <td class="text-[#525866]">${escapeHtml(l.date)}</td>
+            <td class="text-[#525866]">${escapeHtml(l.time)}</td>
+            <td><span class="px-1.5 py-0.5 rounded bg-[#F0F2F5] text-[#525866] text-[10px]">${l.tz}</span></td>
           </tr>
         `;
       }).join('');
@@ -577,23 +559,23 @@
 
       const tbody = document.getElementById('signups-grid-body');
       tbody.innerHTML = list.map((m, idx) => `
-        <tr class="hover:bg-zinc-800/40 transition">
-          <td class="text-center"><input type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-blue-600" /></td>
-          <td class="text-center text-zinc-500">${idx + 1}</td>
-          <td class="font-medium text-zinc-100 bg-[#121217]">${escapeHtml(m.name)}</td>
+        <tr class="hover:bg-[#F0F2F5]/50 transition">
+          <td class="text-center"><input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-blue-600" /></td>
+          <td class="text-center text-[#98A2B3]">${idx + 1}</td>
+          <td class="font-medium text-[#111318] bg-[#F8F9FA]">${escapeHtml(m.name)}</td>
           <td>
-            <span class="px-2 py-0.5 rounded-[3px] text-[11px] ${m.role === 'Regional Manager' ? 'bg-zinc-800 text-white border border-zinc-700' : 'bg-zinc-900 text-zinc-300 border border-zinc-800'}">
+            <span class="px-2 py-0.5 rounded-[3px] text-[11px] ${m.role.includes('Director') || m.role.includes('Manager') ? 'bg-[#F3E8FF] text-[#7C3AED] border border-[#E9D5FF]' : 'bg-[#EFF6FF] text-blue-600 border border-[#BFDBFE]'}">
               ${m.role}
             </span>
           </td>
           <td>
             <div class="flex flex-wrap gap-1">
-              ${m.chapters.map(c => `<span class="px-1.5 py-0.5 rounded text-[10px] bg-zinc-900 border border-zinc-800 text-zinc-300">${c}</span>`).join('')}
+              ${m.chapters.map(c => `<span class="px-1.5 py-0.5 rounded text-[10px] bg-[#F8F9FA] border border-[#E2E5E9] text-[#344054]">${c}</span>`).join('')}
             </div>
           </td>
-          <td class="text-zinc-400">${escapeHtml(m.email)}</td>
-          <td class="text-right font-medium text-zinc-200">${m.hours} hrs</td>
-          <td><span class="inline-flex items-center gap-1.5 text-emerald-400 text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${m.status}</span></td>
+          <td class="text-[#525866]">${escapeHtml(m.email)}</td>
+          <td class="text-right font-medium text-[#111318]">${m.hours} hrs</td>
+          <td><span class="inline-flex items-center gap-1.5 text-emerald-600 text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${m.status}</span></td>
         </tr>
       `).join('');
     }
@@ -610,10 +592,10 @@
         return `
           <div class="space-y-1.5 font-mono text-xs">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-zinc-200">${ch.city} <span class="text-zinc-500 text-[11px]">(${ch.name})</span></span>
-              <span class="text-zinc-400">${ch.hours} / ${ch.goal} hrs (${pct}%)</span>
+              <span class="font-semibold text-[#111318]">${ch.city} <span class="text-[#667085] text-[11px]">(${ch.name})</span></span>
+              <span class="text-[#525866]">${ch.hours} / ${ch.goal} hrs (${pct}%)</span>
             </div>
-            <div class="w-full bg-zinc-900 rounded-full h-2 overflow-hidden border border-zinc-800">
+            <div class="w-full bg-[#E2E5E9] rounded-full h-2 overflow-hidden">
               <div class="bg-blue-600 h-2 rounded-full" style="width: ${pct}%"></div>
             </div>
           </div>
@@ -661,7 +643,7 @@
     }
 
     function onRoleChange(role) {
-      if (role === 'Regional Manager') {
+      if (role.includes('Manager') || role.includes('Director')) {
         selectAllChapters(true);
       }
     }
@@ -713,7 +695,7 @@
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'bg-zinc-900 border border-zinc-700 text-zinc-100 font-mono text-xs px-3.5 py-2 rounded shadow-2xl transition-all duration-300';
+      toast.className = 'bg-[#111318] text-white font-mono text-xs px-3.5 py-2 rounded shadow-lg transition-all duration-300';
       toast.textContent = message;
       container.appendChild(toast);
       setTimeout(() => toast.remove(), 3500);
