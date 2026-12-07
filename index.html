@@ -7,20 +7,20 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+            sans: ['IBM Plex Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
           },
           colors: {
             blue: {
-              600: '#2563eb',
-              700: '#1d4ed8',
+              600: '#1D4ED8',
+              700: '#1E40AF',
             }
           }
         }
@@ -82,7 +82,7 @@
     }
   </style>
 </head>
-<body class="bg-white text-[#111318] font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+<body class="bg-[#F4F5F7] text-[#111318] font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
 
   <div id="toast-container" class="fixed bottom-3 right-3 z-50 flex flex-col gap-1.5 pointer-events-none"></div>
 
@@ -91,7 +91,7 @@
     <div class="w-full px-4 h-11 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <a href="#lessons" onclick="switchTab('lessons'); return false;" class="flex items-center gap-2 shrink-0 group">
-          <div class="w-5 h-5 rounded-[4px] bg-blue-600 text-white flex items-center justify-center font-mono text-[11px] font-bold">S</div>
+          <div class="w-5 h-5 rounded-[4px] bg-[#1D4ED8] text-white flex items-center justify-center font-mono text-[11px] font-bold">S</div>
           <span class="text-[13px] font-semibold tracking-tight text-[#111318]">STEMsters Airtable</span>
         </a>
 
@@ -109,7 +109,7 @@
           <span id="active-user-text">Aiden Vance · Regional Director</span>
         </div>
 
-        <button onclick="openSignUpModal()" class="px-2.5 py-1 rounded-[4px] bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-medium transition flex items-center gap-1.5 cursor-pointer">
+        <button onclick="openSignUpModal()" class="px-2.5 py-1 rounded-[4px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[12px] font-medium transition flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
           <span>Sign Up / Join</span>
         </button>
@@ -154,7 +154,7 @@
 
           <span class="text-[#D0D5DD]">|</span>
 
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#EFF6FF] text-blue-700 border border-[#BFDBFE] font-medium font-mono text-[11px]">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-medium font-mono text-[11px]">
             <i data-lucide="table" class="w-3.5 h-3.5"></i>
             <span id="active-view-title">oak-ridge-lessons</span>
             <i data-lucide="chevron-down" class="w-3 h-3 opacity-70"></i>
@@ -169,7 +169,7 @@
         <div class="flex items-center gap-2">
           <div class="relative w-44 sm:w-60">
             <i data-lucide="search" class="w-3.5 h-3.5 text-[#98A2B3] absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="search-lessons" oninput="renderLessonsGrid()" placeholder="Find a lesson..." class="w-full pl-8 pr-2.5 py-1 rounded-[4px] bg-[#F8F9FA] border border-[#E2E5E9] text-[12px] text-[#111318] placeholder:text-[#98A2B3] focus:bg-white focus:outline-none focus:border-blue-600" />
+            <input type="text" id="search-lessons" oninput="renderLessonsGrid()" placeholder="Find a lesson..." class="w-full pl-8 pr-2.5 py-1 rounded-[4px] bg-[#F8F9FA] border border-[#E2E5E9] text-[12px] text-[#111318] placeholder:text-[#98A2B3] focus:bg-white focus:outline-none focus:border-[#1D4ED8]" />
           </div>
         </div>
       </div>
@@ -181,7 +181,7 @@
         <aside id="views-sidebar" class="w-64 bg-[#F8F9FA] border-r border-[#E2E5E9] flex flex-col shrink-0 transition-all duration-200">
           <div class="px-3 py-2.5 border-b border-[#E2E5E9] flex items-center justify-between">
             <span class="text-[11px] font-semibold text-[#667085] uppercase tracking-wider font-mono">Chapter Views</span>
-            <button onclick="openNewLessonModal()" class="text-[11px] text-blue-600 hover:underline font-mono">+ Add lesson</button>
+            <button onclick="openNewLessonModal()" class="text-[11px] text-[#1D4ED8] hover:underline font-mono">+ Add lesson</button>
           </div>
           <div id="chapter-views-list" class="flex-1 overflow-y-auto p-1.5 space-y-0.5"></div>
         </aside>
@@ -193,7 +193,7 @@
               <thead>
                 <tr>
                   <th class="w-9 px-2 text-center sticky-col-check">
-                    <input type="checkbox" onclick="toggleSelectAllLessons(this)" class="rounded border-[#D0D5DD] bg-white text-blue-600 focus:ring-0 cursor-pointer" />
+                    <input type="checkbox" onclick="toggleSelectAllLessons(this)" class="rounded border-[#D0D5DD] bg-white text-[#1D4ED8] focus:ring-0 cursor-pointer" />
                   </th>
                   <th class="w-10 px-2 text-center text-[11px] text-[#98A2B3] sticky-col-idx">#</th>
                   <th class="min-w-[180px] px-3 sticky-col-name bg-[#F8F9FA]">Lesson Name</th>
@@ -211,8 +211,8 @@
           
           <!-- Bottom Footer Status -->
           <div class="px-4 py-2 border-t border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between text-[11px] text-[#667085] font-mono">
-            <span id="lesson-count-badge">14 lessons</span>
-            <button onclick="openNewLessonModal()" class="text-blue-600 hover:underline">+ New record</button>
+            <span id="lesson-count-badge">8 lessons</span>
+            <button onclick="openNewLessonModal()" class="text-[#1D4ED8] hover:underline">+ New record</button>
           </div>
         </div>
       </div>
@@ -225,12 +225,13 @@
           <span class="font-semibold text-[#111318] font-mono">Volunteers &amp; Multi-Chapter Management Roster</span>
           <select id="filter-signup-role" onchange="renderSignupsGrid()" class="px-2.5 py-1 rounded-[4px] border border-[#E2E5E9] bg-[#F8F9FA] text-[11px] font-mono text-[#344054] focus:outline-none cursor-pointer">
             <option value="ALL">Role: All</option>
+            <option value="Regional Director">Regional Director</option>
             <option value="Regional Manager">Regional Manager</option>
             <option value="Chapter Lead">Chapter Lead</option>
             <option value="Volunteer">Volunteer</option>
           </select>
         </div>
-        <button onclick="openSignUpModal()" class="px-3 py-1 rounded-[4px] bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-mono font-medium transition cursor-pointer flex items-center gap-1.5">
+        <button onclick="openSignUpModal()" class="px-3 py-1 rounded-[4px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[11px] font-mono font-medium transition cursor-pointer flex items-center gap-1.5">
           <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
           <span>Register New Member</span>
         </button>
@@ -241,7 +242,7 @@
           <thead>
             <tr>
               <th class="w-9 px-2 text-center sticky-col-check">
-                <input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-blue-600 focus:ring-0 cursor-pointer" />
+                <input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-[#1D4ED8] focus:ring-0 cursor-pointer" />
               </th>
               <th class="w-10 px-2 text-center text-[11px] text-[#98A2B3] sticky-col-idx">#</th>
               <th class="min-w-[180px] px-3 sticky-col-name bg-[#F8F9FA]">Full Name</th>
@@ -261,7 +262,7 @@
     <section id="view-dashboard" class="tab-panel hidden flex-1 flex flex-col bg-white">
       <div class="border-b border-[#E2E5E9] px-6 h-12 flex items-center justify-between bg-white text-[13px]">
         <h1 class="font-bold text-[#111318] font-mono">STEMsters Operations Dashboard</h1>
-        <button onclick="switchTab('lessons')" class="px-3 py-1 rounded-[4px] bg-blue-600 text-white text-xs font-mono font-medium cursor-pointer">Back to Lessons Grid</button>
+        <button onclick="switchTab('lessons')" class="px-3 py-1 rounded-[4px] bg-[#1D4ED8] text-white text-xs font-mono font-medium cursor-pointer">Back to Lessons Grid</button>
       </div>
 
       <div class="p-6 max-w-[1400px] w-full mx-auto space-y-6">
@@ -269,19 +270,19 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
             <div class="text-xs font-mono text-[#667085] uppercase">Active Chapters</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-chapters">6</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-chapters">4</div>
           </div>
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
             <div class="text-xs font-mono text-[#667085] uppercase">Total Volunteers</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-volunteers">8</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-volunteers">6</div>
           </div>
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
             <div class="text-xs font-mono text-[#667085] uppercase">Multi-Chapter Managers</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-managers">3</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-managers">2</div>
           </div>
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
             <div class="text-xs font-mono text-[#667085] uppercase">Curriculum Lessons</div>
-            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-lessons">14</div>
+            <div class="mt-2 text-2xl font-bold font-mono text-[#111318]" id="dash-stat-lessons">8</div>
           </div>
         </div>
 
@@ -302,10 +303,10 @@
         <h3 class="text-sm font-bold text-[#111318]">Copy STEMsters Airtable Base</h3>
         <button onclick="closeCopyBaseModal()" class="text-[#667085] hover:text-[#111318] cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <p class="text-xs text-[#667085]">This will duplicate all 14 lessons and volunteer records into your workspace.</p>
+      <p class="text-xs text-[#667085]">This will duplicate all 8 lessons and volunteer records into your workspace.</p>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeCopyBaseModal()" class="px-3 py-1.5 rounded text-xs border border-[#E2E5E9] text-[#344054] cursor-pointer">Cancel</button>
-        <button onclick="confirmCopyBase()" class="px-3 py-1.5 rounded text-xs bg-blue-600 font-semibold text-white cursor-pointer">Copy base</button>
+        <button onclick="confirmCopyBase()" class="px-3 py-1.5 rounded text-xs bg-[#1D4ED8] font-semibold text-white cursor-pointer">Copy base</button>
       </div>
     </div>
   </div>
@@ -326,12 +327,12 @@
       <form onsubmit="handleSignUp(event)" class="p-5 space-y-4">
         <div>
           <label class="block text-[#344054] mb-1">Full Name</label>
-          <input type="text" id="input-name" required placeholder="e.g. Jordan Kim" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
+          <input type="text" id="input-name" required placeholder="e.g. Jordan Kim" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-[#1D4ED8]" />
         </div>
 
         <div>
           <label class="block text-[#344054] mb-1">Email Address</label>
-          <input type="email" id="input-email" required placeholder="jordan@stemsters.org" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
+          <input type="email" id="input-email" required placeholder="jordan@stemsters.org" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-[#1D4ED8]" />
         </div>
 
         <div>
@@ -340,37 +341,38 @@
             <option value="Volunteer">Volunteer</option>
             <option value="Chapter Lead">Chapter Lead</option>
             <option value="Regional Manager">Regional Manager (Multi-Chapter Access)</option>
+            <option value="Regional Director">Regional Director (All Chapters)</option>
           </select>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="text-[#344054]">Chapter Access</label>
-            <button type="button" onclick="selectAllChapters(true)" class="text-[11px] text-blue-600 hover:underline cursor-pointer">Select all</button>
+            <button type="button" onclick="selectAllChapters(true)" class="text-[11px] text-[#1D4ED8] hover:underline cursor-pointer">Select all</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="oak-ridge" checked class="rounded border-[#D0D5DD] text-blue-600" />
-              <span>Oak Ridge</span>
+              <input type="checkbox" name="chapter-access" value="oak-ridge" checked class="rounded border-[#D0D5DD] text-[#1D4ED8]" />
+              <span>Oak Ridge High</span>
             </label>
             <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="pine-crest" class="rounded border-[#D0D5DD] text-blue-600" />
-              <span>Pine Crest</span>
+              <input type="checkbox" name="chapter-access" value="pine-crest" class="rounded border-[#D0D5DD] text-[#1D4ED8]" />
+              <span>Pine Crest Academy</span>
             </label>
             <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="maple-grove" class="rounded border-[#D0D5DD] text-blue-600" />
-              <span>Maple Grove</span>
+              <input type="checkbox" name="chapter-access" value="maple-grove" class="rounded border-[#D0D5DD] text-[#1D4ED8]" />
+              <span>Maple Grove High</span>
             </label>
             <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#E2E5E9] hover:border-[#D0D5DD] cursor-pointer">
-              <input type="checkbox" name="chapter-access" value="summit-peak" class="rounded border-[#D0D5DD] text-blue-600" />
-              <span>Summit Peak</span>
+              <input type="checkbox" name="chapter-access" value="summit-peak" class="rounded border-[#D0D5DD] text-[#1D4ED8]" />
+              <span>Summit Peak Institute</span>
             </label>
           </div>
         </div>
 
         <div class="pt-3 border-t border-[#E2E5E9] flex items-center justify-end gap-2">
           <button type="button" onclick="closeSignUpModal()" class="px-3 py-1.5 rounded text-[#344054] hover:bg-[#F0F2F5] cursor-pointer">Cancel</button>
-          <button type="submit" class="px-4 py-1.5 rounded bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer">Save Record</button>
+          <button type="submit" class="px-4 py-1.5 rounded bg-[#1D4ED8] text-white font-medium hover:bg-[#1E40AF] cursor-pointer">Save Record</button>
         </div>
       </form>
     </div>
@@ -387,11 +389,11 @@
       <form onsubmit="handleCreateLesson(event)" class="p-5 space-y-4">
         <div>
           <label class="block text-[#344054] mb-1">Lesson Name</label>
-          <input type="text" id="l-name" required placeholder="Lesson #8" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
+          <input type="text" id="l-name" required placeholder="Lesson #8" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-[#1D4ED8]" />
         </div>
         <div>
           <label class="block text-[#344054] mb-1">Project Name</label>
-          <input type="text" id="l-project" required placeholder="Solar Rover" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
+          <input type="text" id="l-project" required placeholder="Solar Rover" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-[#1D4ED8]" />
         </div>
         <div>
           <label class="block text-[#344054] mb-1">Chapter</label>
@@ -404,7 +406,7 @@
         </div>
         <div>
           <label class="block text-[#344054] mb-1">Center Address</label>
-          <input type="text" id="l-address" placeholder="Westview Community Center, 14..." class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
+          <input type="text" id="l-address" placeholder="Westview Community Center, 14..." class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-[#1D4ED8]" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
@@ -418,7 +420,7 @@
         </div>
         <div class="pt-3 border-t border-[#E2E5E9] flex items-center justify-end gap-2">
           <button type="button" onclick="closeNewLessonModal()" class="px-3 py-1.5 rounded text-[#344054] hover:bg-[#F0F2F5] cursor-pointer">Cancel</button>
-          <button type="submit" class="px-4 py-1.5 rounded bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer">Create lesson</button>
+          <button type="submit" class="px-4 py-1.5 rounded bg-[#1D4ED8] text-white font-medium hover:bg-[#1E40AF] cursor-pointer">Create lesson</button>
         </div>
       </form>
     </div>
@@ -430,10 +432,10 @@
       activeChapterView: 'oak-ridge',
       sidebarOpen: true,
       chapters: [
+        { id: 'oak-ridge', name: 'oak-ridge-lessons', city: 'Oak Ridge High', lead: 'Aiden Vance', hours: 640, goal: 800 },
         { id: 'pine-crest', name: 'pine-crest-lessons', city: 'Pine Crest Academy', lead: 'Marcus Chen', hours: 720, goal: 850 },
         { id: 'maple-grove', name: 'maple-grove-lessons', city: 'Maple Grove High', lead: 'David Okafor', hours: 490, goal: 600 },
-        { id: 'summit-peak', name: 'summit-peak-lessons', city: 'Summit Peak Institute', lead: 'Sophia Patel', hours: 410, goal: 500 },
-        { id: 'oak-ridge', name: 'oak-ridge-lessons', city: 'Oak Ridge High', lead: 'Aiden Vance', hours: 640, goal: 800 }
+        { id: 'summit-peak', name: 'summit-peak-lessons', city: 'Summit Peak Institute', lead: 'Sophia Patel', hours: 410, goal: 500 }
       ],
       members: [
         { id: 1, name: 'Aiden Vance', role: 'Regional Director', chapters: ['oak-ridge', 'pine-crest', 'maple-grove', 'summit-peak'], email: 'aiden.vance@stemsters.org', hours: 318, status: 'Active' },
@@ -507,12 +509,12 @@
       container.innerHTML = appState.chapters.map(ch => {
         const isActive = appState.activeChapterView === ch.id;
         return `
-          <button onclick="setChapterView('${ch.id}')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[12px] font-mono flex items-center justify-between transition cursor-pointer ${isActive ? 'bg-[#EFF6FF] text-blue-600 font-medium' : 'text-[#344054] hover:bg-[#F0F2F5]'}">
+          <button onclick="setChapterView('${ch.id}')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[12px] font-mono flex items-center justify-between transition cursor-pointer ${isActive ? 'bg-[#EFF6FF] text-[#1D4ED8] font-medium' : 'text-[#344054] hover:bg-[#F0F2F5]'}">
             <div class="flex items-center gap-2 truncate">
               <i data-lucide="table" class="w-3.5 h-3.5 shrink-0 opacity-70"></i>
               <span class="truncate">${ch.name}</span>
             </div>
-            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>' : ''}
+            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span>' : ''}
           </button>
         `;
       }).join('');
@@ -534,13 +536,13 @@
         const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#FAFAFA]';
         return `
           <tr class="${rowBg} hover:bg-[#F0F2F5]/50 transition">
-            <td class="text-center"><input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-blue-600" /></td>
+            <td class="text-center"><input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-[#1D4ED8]" /></td>
             <td class="text-center text-[#98A2B3]">${idx + 1}</td>
             <td class="font-medium text-[#111318] bg-[#F8F9FA]">${escapeHtml(l.name)}</td>
             <td>
               ${l.project ? `<span class="px-2 py-0.5 rounded-[3px] text-[11px] bg-[#F3E8FF] text-[#7C3AED] border border-[#E9D5FF]">${escapeHtml(l.project)}</span>` : '<span class="text-[#98A2B3]">—</span>'}
             </td>
-            <td><span class="px-2 py-0.5 rounded-[3px] text-[11px] bg-[#EFF6FF] text-blue-600 border border-[#BFDBFE]">${escapeHtml(appState.chapters.find(c => c.id === l.chapter)?.name || l.chapter)}</span></td>
+            <td><span class="px-2 py-0.5 rounded-[3px] text-[11px] bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">${escapeHtml(appState.chapters.find(c => c.id === l.chapter)?.name || l.chapter)}</span></td>
             <td class="text-[#525866] truncate">${l.address ? escapeHtml(l.address) : '<span class="text-[#98A2B3]">—</span>'}</td>
             <td class="text-[#525866]">${escapeHtml(l.date)}</td>
             <td class="text-[#525866]">${escapeHtml(l.time)}</td>
@@ -560,11 +562,11 @@
       const tbody = document.getElementById('signups-grid-body');
       tbody.innerHTML = list.map((m, idx) => `
         <tr class="hover:bg-[#F0F2F5]/50 transition">
-          <td class="text-center"><input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-blue-600" /></td>
+          <td class="text-center"><input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-[#1D4ED8]" /></td>
           <td class="text-center text-[#98A2B3]">${idx + 1}</td>
           <td class="font-medium text-[#111318] bg-[#F8F9FA]">${escapeHtml(m.name)}</td>
           <td>
-            <span class="px-2 py-0.5 rounded-[3px] text-[11px] ${m.role.includes('Director') || m.role.includes('Manager') ? 'bg-[#F3E8FF] text-[#7C3AED] border border-[#E9D5FF]' : 'bg-[#EFF6FF] text-blue-600 border border-[#BFDBFE]'}">
+            <span class="px-2 py-0.5 rounded-[3px] text-[11px] ${m.role.includes('Director') || m.role.includes('Manager') ? 'bg-[#F3E8FF] text-[#7C3AED] border border-[#E9D5FF]' : 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]'}">
               ${m.role}
             </span>
           </td>
@@ -596,7 +598,7 @@
               <span class="text-[#525866]">${ch.hours} / ${ch.goal} hrs (${pct}%)</span>
             </div>
             <div class="w-full bg-[#E2E5E9] rounded-full h-2 overflow-hidden">
-              <div class="bg-blue-600 h-2 rounded-full" style="width: ${pct}%"></div>
+              <div class="bg-[#1D4ED8] h-2 rounded-full" style="width: ${pct}%"></div>
             </div>
           </div>
         `;
