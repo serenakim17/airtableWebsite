@@ -7,15 +7,15 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"Plus Jakarta Sans"', 'ui-monospace', 'monospace'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"Inter"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             blue: {
@@ -29,7 +29,9 @@
   </script>
   <style>
     body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      letter-spacing: -0.01em;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -37,6 +39,7 @@
     .airtable-grid {
       border-collapse: separate;
       border-spacing: 0;
+      font-variant-numeric: tabular-nums;
     }
     .airtable-grid th,
     .airtable-grid td {
@@ -210,7 +213,7 @@
           </div>
           
           <!-- Bottom Footer Status -->
-          <div class="px-4 py-2 border-t border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between text-[12px] text-[#667085]">
+          <div class="px-4 py-2 border-t border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between text-[12px] text-[#667085] tabular-nums">
             <span id="lesson-count-badge">0 lessons</span>
             <button onclick="openNewLessonModal()" class="text-blue-600 hover:underline font-medium">+ New record</button>
           </div>
@@ -261,7 +264,7 @@
     <!-- ==================== VIEW 3: DASHBOARD ==================== -->
     <section id="view-dashboard" class="tab-panel hidden flex-1 flex flex-col bg-white">
       <div class="border-b border-[#E2E5E9] px-6 h-12 flex items-center justify-between bg-white text-[13px]">
-        <h1 class="font-bold text-[#111318]">STEMsters Operations Dashboard</h1>
+        <h1 class="font-bold text-[#111318] tracking-tight">STEMsters Operations Dashboard</h1>
         <button onclick="switchTab('lessons')" class="px-3 py-1 rounded-[4px] bg-blue-600 text-white text-xs font-medium cursor-pointer">Back to Lessons Grid</button>
       </div>
 
@@ -274,7 +277,7 @@
                 <h3 class="text-[14px] font-bold text-[#111318]">Lesson Pipeline Distribution</h3>
                 <p class="text-[12px] text-[#667085] mt-0.5">Lesson distribution across current curriculum &amp; session stages</p>
               </div>
-              <span class="text-[12px] font-medium text-[#667085]" id="pipeline-total-label">7 Lessons Total</span>
+              <span class="text-[12px] font-medium text-[#667085] tabular-nums" id="pipeline-total-label">7 Lessons Total</span>
             </div>
 
             <!-- Segmented Progress Bar -->
@@ -317,27 +320,27 @@
         </div>
 
         <!-- Metric Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
-            <div class="text-[12px] font-medium text-[#667085] uppercase">Active Chapters</div>
+            <div class="text-[11px] font-semibold text-[#667085] uppercase tracking-wider">Active Chapters</div>
             <div class="mt-2 text-2xl font-bold text-[#111318]" id="dash-stat-chapters">0</div>
           </div>
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
-            <div class="text-[12px] font-medium text-[#667085] uppercase">Total Volunteers</div>
+            <div class="text-[11px] font-semibold text-[#667085] uppercase tracking-wider">Total Volunteers</div>
             <div class="mt-2 text-2xl font-bold text-[#111318]" id="dash-stat-volunteers">0</div>
           </div>
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
-            <div class="text-[12px] font-medium text-[#667085] uppercase">Multi-Chapter Managers</div>
+            <div class="text-[11px] font-semibold text-[#667085] uppercase tracking-wider">Multi-Chapter Managers</div>
             <div class="mt-2 text-2xl font-bold text-[#111318]" id="dash-stat-managers">0</div>
           </div>
           <div class="bg-[#F8F9FA] p-4 rounded-lg border border-[#E2E5E9]">
-            <div class="text-[12px] font-medium text-[#667085] uppercase">Curriculum Lessons</div>
+            <div class="text-[11px] font-semibold text-[#667085] uppercase tracking-wider">Curriculum Lessons</div>
             <div class="mt-2 text-2xl font-bold text-[#111318]" id="dash-stat-lessons">0</div>
           </div>
         </div>
 
         <!-- Chapter Quota Progress -->
-        <div class="bg-[#F8F9FA] rounded-lg border border-[#E2E5E9] p-5">
+        <div class="bg-[#F8F9FA] rounded-lg border border-[#E2E5E9] p-5 tabular-nums">
           <h2 class="text-[12px] font-semibold text-[#344054] uppercase tracking-wider mb-4">Chapter Hour Goals &amp; Progress</h2>
           <div id="dashboard-chapter-progress" class="space-y-4"></div>
         </div>
@@ -694,7 +697,7 @@
       stagesList.innerHTML = stages.map(s => {
         const pct = Math.round((s.count / totalLessons) * 100);
         return `
-          <div class="flex items-center justify-between p-2 rounded bg-white border border-[#E2E5E9]">
+          <div class="flex items-center justify-between p-2 rounded bg-white border border-[#E2E5E9] tabular-nums">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full ${s.color}"></span>
               <span class="text-[12px] font-medium text-[#344054]">${s.label}</span>
@@ -712,7 +715,7 @@
         <div class="py-2.5 space-y-1">
           <div class="flex items-center justify-between font-semibold text-[#111318]">
             <span>Aiden Vance</span>
-            <span class="text-[11px] text-[#667085] font-normal">09:45 AM</span>
+            <span class="text-[11px] text-[#667085] font-normal tabular-nums">09:45 AM</span>
           </div>
           <div class="text-amber-600 font-medium text-[11px]">Upcoming Session</div>
           <p class="text-[#667085] text-[11px]">Bridge Load workshop confirmed for Oak Ridge High chapter.</p>
@@ -720,7 +723,7 @@
         <div class="py-2.5 space-y-1">
           <div class="flex items-center justify-between font-semibold text-[#111318]">
             <span>Marcus Chen</span>
-            <span class="text-[11px] text-[#667085] font-normal">12:15 PM</span>
+            <span class="text-[11px] text-[#667085] font-normal tabular-nums">12:15 PM</span>
           </div>
           <div class="text-indigo-600 font-medium text-[11px]">Curriculum Assigned</div>
           <p class="text-[#667085] text-[11px]">Added Hydro Turbine project kit to Pine Crest Academy schedule.</p>
@@ -728,7 +731,7 @@
         <div class="py-2.5 space-y-1">
           <div class="flex items-center justify-between font-semibold text-[#111318]">
             <span>David Okafor</span>
-            <span class="text-[11px] text-[#667085] font-normal">04:00 AM</span>
+            <span class="text-[11px] text-[#667085] font-normal tabular-nums">04:00 AM</span>
           </div>
           <div class="text-emerald-600 font-medium text-[11px]">Hours Logged</div>
           <p class="text-[#667085] text-[11px]">Verified 6 volunteer hours for Maple Grove High Circuit Board lab.</p>
