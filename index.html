@@ -174,10 +174,15 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <div class="relative w-44 sm:w-60">
+          <div class="relative w-44 sm:w-56">
             <i data-lucide="search" class="w-3.5 h-3.5 text-[#98A2B3] absolute left-2.5 top-1/2 -translate-y-1/2"></i>
             <input type="text" id="search-lessons" oninput="renderLessonsGrid()" placeholder="Find a lesson..." class="w-full pl-8 pr-2.5 py-1 rounded-[4px] bg-[#F8F9FA] border border-[#E2E5E9] text-[13px] text-[#111318] placeholder:text-[#98A2B3] focus:bg-white focus:outline-none focus:border-blue-600" />
           </div>
+
+          <button onclick="openLessonSignUpModal(null)" class="px-2.5 py-1 rounded-[4px] bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-medium transition flex items-center gap-1.5 cursor-pointer shrink-0">
+            <i data-lucide="hand" class="w-3.5 h-3.5"></i>
+            <span>Volunteer Sign Up</span>
+          </button>
         </div>
       </div>
 
@@ -185,7 +190,7 @@
         <aside id="views-sidebar" class="w-64 bg-[#F8F9FA] border-r border-[#E2E5E9] flex flex-col shrink-0 transition-all duration-200">
           <div class="px-3 py-2.5 border-b border-[#E2E5E9] flex items-center justify-between">
             <span class="text-[12px] font-semibold text-[#667085] uppercase tracking-wider">Chapter Views</span>
-            <button onclick="openNewLessonModal()" class="text-[12px] text-blue-600 hover:underline font-medium">+ Add lesson</button>
+            <button onclick="openNewLessonModal()" class="text-[12px] text-blue-600 hover:underline font-medium cursor-pointer">+ Add lesson</button>
           </div>
           <div id="chapter-views-list" class="flex-1 overflow-y-auto p-1.5 space-y-0.5"></div>
         </aside>
@@ -206,6 +211,8 @@
                   <th class="min-w-[130px] px-3">Date</th>
                   <th class="min-w-[140px] px-3">Lesson Time</th>
                   <th class="min-w-[100px] px-3">Time Zone</th>
+                  <th class="min-w-[200px] px-3">Volunteers Signed Up</th>
+                  <th class="min-w-[190px] px-3 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody id="lessons-grid-body"></tbody>
@@ -214,7 +221,7 @@
           
           <div class="px-4 py-2 border-t border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between text-[12px] text-[#667085] tabular-nums">
             <span id="lesson-count-badge">0 lessons</span>
-            <button onclick="openNewLessonModal()" class="text-blue-600 hover:underline font-medium">+ New record</button>
+            <button onclick="openNewLessonModal()" class="text-blue-600 hover:underline font-medium cursor-pointer">+ New record</button>
           </div>
         </div>
       </div>
@@ -463,7 +470,7 @@
             <option value="Chapter Lead">Chapter Lead</option>
             <option value="Regional Manager">Regional Manager (Multi-Chapter Access)</option>
             <option value="Regional Director">Regional Director (All Chapters)</option>
-            <option value="Admin">Admin (Dashboard Access Only)</option>
+            <option value="Admin">Admin</option>
           </select>
         </div>
 
@@ -501,6 +508,45 @@
         <div class="pt-3 border-t border-[#E2E5E9] flex items-center justify-end gap-2">
           <button type="button" onclick="closeSignUpModal()" class="px-3 py-1.5 rounded text-[#344054] hover:bg-[#F0F2F5] cursor-pointer font-medium">Cancel</button>
           <button type="submit" class="px-4 py-1.5 rounded bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Volunteer Lesson Sign-Up Modal -->
+  <div id="lesson-signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-lg border border-[#E2E5E9] shadow-xl w-full max-w-sm overflow-hidden text-[13px]">
+      <div class="px-5 py-4 border-b border-[#E2E5E9] bg-[#F8F9FA] flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-[#111318]">Sign Up for Lesson</h2>
+          <p class="text-[11px] text-[#667085] mt-0.5" id="lesson-signup-subtitle">Join this chapter lesson as a volunteer</p>
+        </div>
+        <button onclick="closeLessonSignUpModal()" class="text-[#667085] hover:text-[#111318] cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleLessonSignUp(event)" class="p-5 space-y-4">
+        <input type="hidden" id="signup-lesson-id" />
+
+        <div>
+          <label class="block text-[#344054] mb-1 font-medium">Your Full Name</label>
+          <input type="text" id="volunteer-lesson-name" required placeholder="e.g. Jordan Kim" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none focus:border-blue-600" />
+        </div>
+
+        <div>
+          <label class="block text-[#344054] mb-1 font-medium">Chapter</label>
+          <select id="volunteer-lesson-chapter" class="w-full px-3 py-2 rounded bg-white border border-[#E2E5E9] text-[#111318] focus:outline-none cursor-pointer">
+            <option value="oak-ridge">Oak Ridge High (oak-ridge-lessons)</option>
+            <option value="pine-crest">Pine Crest Academy (pine-crest-lessons)</option>
+            <option value="maple-grove">Maple Grove High (maple-grove-lessons)</option>
+            <option value="summit-peak">Summit Peak Institute (summit-peak-lessons)</option>
+          </select>
+        </div>
+
+        <div class="pt-3 border-t border-[#E2E5E9] flex items-center justify-end gap-2">
+          <button type="button" onclick="closeLessonSignUpModal()" class="px-3 py-1.5 rounded text-[#344054] hover:bg-[#F0F2F5] cursor-pointer font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer">Confirm Sign Up</button>
         </div>
       </form>
     </div>
@@ -730,13 +776,13 @@
         { id: 6, name: 'Liam O’Connor', role: 'Volunteer', chapters: ['pine-crest'], email: 'liam.oconnor@stemsters.org', hours: 74, status: 'Active' }
       ],
       lessons: [
-        { id: 1, name: 'Lesson #1', project: '', chapter: 'oak-ridge', address: '', date: '9/10/2026', time: '4-5 pm', tz: 'PDT', status: 'Unscheduled' },
-        { id: 2, name: 'Lesson #2', project: '', chapter: 'oak-ridge', address: '', date: '9/18/2026', time: '4-5 pm', tz: 'PDT', status: 'Curriculum Assigned' },
-        { id: 3, name: 'Lesson #3', project: 'Bridge Load', chapter: 'oak-ridge', address: 'Westview Center, 1400 Main St', date: '9/25/2026', time: '4-5 pm', tz: 'PDT', status: 'Upcoming Session' },
-        { id: 4, name: 'Lesson #4', project: 'Solar Rover', chapter: 'oak-ridge', address: 'Westview Center, 1400 Main St', date: '10/9/2026', time: '4-5 pm', tz: 'PDT', status: 'Materials Prepped' },
-        { id: 5, name: 'Lesson #5', project: 'Hydro Turbine', chapter: 'pine-crest', address: 'North Hall, 880 Oak Ave', date: '9/28/2026', time: '3-4 pm', tz: 'MDT', status: 'Curriculum Assigned' },
-        { id: 6, name: 'Lesson #6', project: 'Circuit Board', chapter: 'maple-grove', address: 'Tech Annex, 220 Pine Rd', date: '10/5/2026', time: '4-5 pm', tz: 'PDT', status: 'Completed' },
-        { id: 7, name: 'Lesson #7', project: 'Wind Tunnel', chapter: 'summit-peak', address: 'Innovation Hub, 500 Summit Blvd', date: '10/12/2026', time: '3:30-4:30 pm', tz: 'EDT', status: 'Materials Prepped' }
+        { id: 1, name: 'Lesson #1', project: '', chapter: 'oak-ridge', address: '', date: '9/10/2026', time: '4-5 pm', tz: 'PDT', status: 'Unscheduled', volunteers: ['Maya Lin'] },
+        { id: 2, name: 'Lesson #2', project: '', chapter: 'oak-ridge', address: '', date: '9/18/2026', time: '4-5 pm', tz: 'PDT', status: 'Curriculum Assigned', volunteers: [] },
+        { id: 3, name: 'Lesson #3', project: 'Bridge Load', chapter: 'oak-ridge', address: 'Westview Center, 1400 Main St', date: '9/25/2026', time: '4-5 pm', tz: 'PDT', status: 'Upcoming Session', volunteers: ['Maya Lin'] },
+        { id: 4, name: 'Lesson #4', project: 'Solar Rover', chapter: 'oak-ridge', address: 'Westview Center, 1400 Main St', date: '10/9/2026', time: '4-5 pm', tz: 'PDT', status: 'Materials Prepped', volunteers: [] },
+        { id: 5, name: 'Lesson #5', project: 'Hydro Turbine', chapter: 'pine-crest', address: 'North Hall, 880 Oak Ave', date: '9/28/2026', time: '3-4 pm', tz: 'MDT', status: 'Curriculum Assigned', volunteers: ['Liam O’Connor'] },
+        { id: 6, name: 'Lesson #6', project: 'Circuit Board', chapter: 'maple-grove', address: 'Tech Annex, 220 Pine Rd', date: '10/5/2026', time: '4-5 pm', tz: 'PDT', status: 'Completed', volunteers: [] },
+        { id: 7, name: 'Lesson #7', project: 'Wind Tunnel', chapter: 'summit-peak', address: 'Innovation Hub, 500 Summit Blvd', date: '10/12/2026', time: '3:30-4:30 pm', tz: 'EDT', status: 'Materials Prepped', volunteers: [] }
       ]
     };
 
@@ -759,7 +805,12 @@
         const data = await res.json();
         if (data.chapters && data.chapters.length) appState.chapters = data.chapters;
         if (data.members) appState.members = data.members;
-        if (data.lessons) appState.lessons = data.lessons;
+        if (data.lessons) {
+          appState.lessons = data.lessons.map(l => ({
+            ...l,
+            volunteers: Array.isArray(l.volunteers) ? l.volunteers : []
+          }));
+        }
         if (!backendConnected && notifyOnConnect) {
           showToast('Connected to local SQLite backend (stemsters.db)');
         }
@@ -778,6 +829,15 @@
       );
     }
 
+    function canManageLessons() {
+      return (
+        appState.activeRole === 'Chapter Lead' ||
+        appState.activeRole === 'Regional Manager' ||
+        appState.activeRole === 'Regional Director' ||
+        appState.activeRole === 'Admin'
+      );
+    }
+
     function setActiveRole(role) {
       appState.activeRole = role;
       applyTabAccess();
@@ -785,7 +845,7 @@
       if (role === 'Admin') {
         switchTab('dashboard');
       } else {
-        renderDashboard();
+        renderAll();
       }
       showToast(`Switched view to ${role}`);
     }
@@ -910,6 +970,8 @@
       const tbody = document.getElementById('lessons-grid-body');
       tbody.innerHTML = list.map((l, idx) => {
         const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#FAFAFA]';
+        const vols = Array.isArray(l.volunteers) ? l.volunteers : [];
+
         return `
           <tr class="${rowBg} hover:bg-[#F0F2F5]/50 transition">
             <td class="text-center"><input type="checkbox" class="rounded border-[#D0D5DD] bg-white text-blue-600" /></td>
@@ -923,6 +985,22 @@
             <td class="text-[#525866]">${escapeHtml(l.date)}</td>
             <td class="text-[#525866]">${escapeHtml(l.time)}</td>
             <td><span class="px-1.5 py-0.5 rounded bg-[#F0F2F5] text-[#525866] text-[11px] font-medium">${escapeHtml(l.tz || 'PDT')}</span></td>
+            <td>
+              <div class="flex flex-wrap gap-1">
+                ${vols.length
+                  ? vols.map(v => `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">${escapeHtml(v)}</span>`).join('')
+                  : '<span class="text-[#98A2B3] text-[12px]">None yet</span>'}
+              </div>
+            </td>
+            <td class="text-right space-x-2">
+              <button onclick="openLessonSignUpModal(${l.id})" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-medium cursor-pointer">
+                Sign Up
+              </button>
+              ${canManageLessons() ? `
+                <button onclick="openEditLessonModal(${l.id})" class="text-blue-600 hover:underline text-[12px] font-medium cursor-pointer">Edit</button>
+                <button onclick="deleteLesson(${l.id})" class="text-red-600 hover:underline text-[12px] font-medium cursor-pointer">Remove</button>
+              ` : ''}
+            </td>
           </tr>
         `;
       }).join('');
@@ -1112,6 +1190,70 @@
           </td>
         </tr>
       `).join('');
+    }
+
+    function openLessonSignUpModal(lessonId) {
+      const lesson = lessonId ? appState.lessons.find(l => l.id === lessonId) : null;
+      document.getElementById('signup-lesson-id').value = lesson ? lesson.id : '';
+      document.getElementById('volunteer-lesson-chapter').value = lesson ? lesson.chapter : appState.activeChapterView;
+      document.getElementById('lesson-signup-subtitle').textContent = lesson
+        ? `Signing up for ${lesson.name} (${lesson.date} · ${lesson.time})`
+        : 'Choose a chapter and add your name to a lesson';
+
+      const modal = document.getElementById('lesson-signup-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLessonSignUpModal() {
+      const modal = document.getElementById('lesson-signup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleLessonSignUp(e) {
+      e.preventDefault();
+      const lessonId = Number(document.getElementById('signup-lesson-id').value);
+      const name = document.getElementById('volunteer-lesson-name').value.trim();
+      const chapter = document.getElementById('volunteer-lesson-chapter').value;
+
+      if (!name) return;
+
+      const lesson = lessonId
+        ? appState.lessons.find(l => l.id === lessonId)
+        : appState.lessons.find(l => l.chapter === chapter);
+
+      if (!lesson) {
+        alert('No lessons found for that chapter yet.');
+        return;
+      }
+
+      lesson.chapter = chapter;
+      if (!Array.isArray(lesson.volunteers)) lesson.volunteers = [];
+      if (!lesson.volunteers.includes(name)) {
+        lesson.volunteers.push(name);
+      }
+
+      appState.activeChapterView = chapter;
+      const chObj = appState.chapters.find(c => c.id === chapter);
+      if (chObj) {
+        document.getElementById('active-view-title').textContent = chObj.name;
+      }
+
+      try {
+        await fetch(`${API_URL}/lessons/${lesson.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...lesson, volunteers: lesson.volunteers })
+        });
+      } catch (err) {
+        // Fallback: already updated in appState
+      }
+
+      closeLessonSignUpModal();
+      renderAll();
+      showToast(`${name} signed up for ${lesson.name} (${chObj ? chObj.city : chapter})!`);
+      e.target.reset();
     }
 
     function openEditMemberModal(id) {
@@ -1398,14 +1540,13 @@
         renderAll();
       }
 
-      // If they signed up as Admin with the right password, lock them to Dashboard only
       if (role === 'Admin') {
         appState.activeRole = 'Admin';
         const switcher = document.getElementById('role-switcher');
         if (switcher && !switcher.querySelector('option[value="Admin"]')) {
           const opt = document.createElement('option');
           opt.value = 'Admin';
-          opt.textContent = `${payload.name} · Admin (Dashboard Only)`;
+          opt.textContent = `${payload.name} · Admin`;
           switcher.appendChild(opt);
         }
         if (switcher) switcher.value = 'Admin';
@@ -1428,7 +1569,8 @@
         address: document.getElementById('l-address').value,
         date: document.getElementById('l-date').value,
         time: document.getElementById('l-time').value,
-        status: 'Curriculum Assigned'
+        status: 'Curriculum Assigned',
+        volunteers: []
       };
 
       try {
